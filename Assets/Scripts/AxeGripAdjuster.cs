@@ -28,9 +28,11 @@ public class AxeGripAdjuster : MonoBehaviour
             return;
         }
 
-        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
-        if (state.IsName("Attack"))
+        AnimatorStateInfo baseState = animator.GetCurrentAnimatorStateInfo(0);
+        if (baseState.IsTag("Attack") || baseState.IsName("Attack1") || baseState.IsName("Attack2") || baseState.IsName("Attack3"))
         {
+            transform.localPosition = Vector3.Lerp(transform.localPosition, movePosition, smoothSpeed * Time.deltaTime);
+            transform.localRotation = Quaternion.Slerp(transform.localRotation, Quaternion.Euler(moveEuler), smoothSpeed * Time.deltaTime);
             return;
         }
 

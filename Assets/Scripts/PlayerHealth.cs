@@ -33,7 +33,40 @@ public class PlayerHealth : MonoBehaviour
         if (CurrentHealth == 0)
         {
             isDead = true;
+            PlayDeathAnimation();
             OnPlayerDied?.Invoke();
+        }
+    }
+
+    private void PlayDeathAnimation()
+    {
+        PlayerController controller = GetComponent<PlayerController>();
+        if (controller != null)
+        {
+            controller.enabled = false;
+        }
+
+        PlayerAttack attack = GetComponent<PlayerAttack>();
+        if (attack != null)
+        {
+            attack.enabled = false;
+        }
+
+        PlayerInput input = GetComponent<PlayerInput>();
+        if (input != null)
+        {
+            input.enabled = false;
+        }
+
+        Animator animator = GetComponentInChildren<Animator>();
+        if (animator != null)
+        {
+            if (animator.layerCount > 1)
+            {
+                animator.SetLayerWeight(1, 0f);
+            }
+            animator.SetFloat("forwardSpeed", 0f);
+            animator.SetTrigger("die");
         }
     }
 
