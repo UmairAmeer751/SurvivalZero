@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
 
     [Header("Goals")]
     [SerializeField] private int totalSupplies = 5;
+    [SerializeField] private float deathMenuDelay = 2.2f;
 
     [Header("UI")]
     [SerializeField] private Image healthFillImage;
@@ -130,6 +131,13 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        IsGameOver = true;
+        StartCoroutine(ShowDeathMenuAfterDelay());
+    }
+
+    private System.Collections.IEnumerator ShowDeathMenuAfterDelay()
+    {
+        yield return new WaitForSeconds(deathMenuDelay);
         EndGame(false);
     }
 
@@ -167,12 +175,20 @@ public class GameManager : MonoBehaviour
     {
         if (healthFillImage != null && playerHealth != null && playerHealth.MaxHealth > 0)
         {
-            healthFillImage.fillAmount = (float)playerHealth.CurrentHealth / playerHealth.MaxHealth;
+            float targetFill = (float)playerHealth.CurrentHealth / playerHealth.MaxHealth;
+            healthFillImage.fillAmount = Mathf.MoveTowards(healthFillImage.fillAmount, targetFill, 2.5f * Time.unscaledDeltaTime);
+
+            Color healthyColor = new Color(0.18f, 0.80f, 0.44f, 1f);
+            Color warnColor = new Color(0.95f, 0.61f, 0.07f, 1f);
+            Color criticalColor = new Color(0.90f, 0.22f, 0.18f, 1f);
+            healthFillImage.color = targetFill > 0.6f
+                ? healthyColor
+                : (targetFill > 0.3f ? warnColor : criticalColor);
         }
 
         if (healthText != null && playerHealth != null)
         {
-            healthText.text = $"Health: {playerHealth.CurrentHealth}";
+            healthText.text = $"{playerHealth.CurrentHealth} / {playerHealth.MaxHealth}";
         }
 
         if (levelText != null)

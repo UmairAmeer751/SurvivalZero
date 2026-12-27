@@ -43,6 +43,7 @@
     <UnityVersion>6000.7.1f1</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
+    <Analyzer Include="C:\Users\husna\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.3\Analyzers\Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
@@ -54,8 +55,10 @@
   <ItemGroup>
     <Compile Include="Assets\Editor\SurvivalZeroStep15Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep9Builder.cs" />
+    <Compile Include="Assets\Editor\SurvivalZeroBattlefieldCamera.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep12Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep8Builder.cs" />
+    <Compile Include="Assets\Editor\SurvivalZeroAttackUpgrade.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep10Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep16Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep5Builder.cs" />
@@ -65,10 +68,15 @@
     <Compile Include="Assets\Editor\SurvivalZeroStep14Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep3Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep1Builder.cs" />
+    <Compile Include="Assets\Editor\SurvivalZeroMainMenuBuilder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep13Builder.cs" />
+    <Compile Include="Assets\Editor\SurvivalZeroHudUpgrade.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep6Builder.cs" />
+    <Compile Include="Assets\Editor\SurvivalZeroSwapPlayerCharacter.cs" />
     <Compile Include="Assets\TutorialInfo\Editor\ReadmeEditor.cs" />
+    <Compile Include="Assets\Editor\SurvivalZeroLocomotionFix.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep4Builder.cs" />
+    <Compile Include="Assets\Editor\SurvivalZeroEnvironmentUpgrade.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
