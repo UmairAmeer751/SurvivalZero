@@ -1,4 +1,5 @@
 using Unity.Cinemachine;
+using Unity.Cinemachine.TargetTracking;
 using UnityEngine;
 
 [RequireComponent(typeof(CinemachineOrbitalFollow))]
@@ -7,7 +8,9 @@ public class OrbitCameraInput : MonoBehaviour
     [Header("Orbit")]
     [SerializeField] private float sensitivityX = 3f;
     [SerializeField] private float sensitivityY = 2f;
-    [SerializeField] private float followBehindSpeed = 8f;
+
+    [Header("Follow Damping")]
+    [SerializeField] private Vector3 positionDamping = new Vector3(0.35f, 0.35f, 0.35f);
 
     [Header("Zoom")]
     [SerializeField] private float minRadius = 4f;
@@ -26,6 +29,11 @@ public class OrbitCameraInput : MonoBehaviour
     private void Start()
     {
         orbital.OrbitStyle = CinemachineOrbitalFollow.OrbitStyles.Sphere;
+        orbital.TrackerSettings.BindingMode = BindingMode.WorldSpace;
+        orbital.TrackerSettings.PositionDamping = positionDamping;
+        orbital.HorizontalAxis.Recentering.Enabled = false;
+        orbital.VerticalAxis.Recentering.Enabled = false;
+
         orbital.Radius = 7f;
         orbital.VerticalAxis.Range = new Vector2(-10f, 65f);
         orbital.VerticalAxis.Value = 20f;
@@ -67,22 +75,5 @@ public class OrbitCameraInput : MonoBehaviour
             orbital.VerticalAxis.Range.x,
             orbital.VerticalAxis.Range.y
         );
-    }
-
-    private void LateUpdate()
-    {
-        if (Time.timeScale == 0f || Input.GetMouseButton(1))
-        {
-            return;
-        }
-
-        if (cmCamera != null && cmCamera.Follow != null)
-        {
-            float targetYaw = cmCamera.Follow.eulerAngles.y;
-            orbital.HorizontalAxis.Value = Mathf.LerpAngle(
-                orbital.HorizontalAxis.Value,
-                targetYaw,
-                followBehindSpeed * Time.deltaTime);
-        }
     }
 }

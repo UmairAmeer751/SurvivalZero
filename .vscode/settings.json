@@ -67,6 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "SurvivalZero-main.slnx",
+    "dotnet.defaultSolution": "SurvivalZero.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false
 }

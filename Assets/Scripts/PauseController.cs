@@ -5,11 +5,14 @@ public class PauseController : MonoBehaviour
 {
     private void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.P))
+        if (Input.GetKeyDown(KeyCode.P))
         {
-            return;
+            TogglePause();
         }
+    }
 
+    public void TogglePause()
+    {
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
         {
             return;

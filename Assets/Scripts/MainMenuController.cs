@@ -122,9 +122,7 @@ public class MainMenuController : MonoBehaviour
 
             if (levelLabels != null && i < levelLabels.Length && levelLabels[i] != null)
             {
-                LevelConfig cfg = LevelData.Get(levelNum);
-                string status = isUnlocked ? "" : " [LOCKED]";
-                levelLabels[i].text = $"LEVEL {levelNum}{status}  |  ZOMBIES: {cfg.maxZombies}  |  SPD: {cfg.zombieSpeed:0.#}  |  DMG: {cfg.zombieDamage}";
+                levelLabels[i].text = $"Level {levelNum}";
             }
         }
     }

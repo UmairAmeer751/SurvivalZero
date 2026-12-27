@@ -43,7 +43,6 @@
     <UnityVersion>6000.7.1f1</UnityVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Analyzer Include="C:\Users\husna\.vscode\extensions\visualstudiotoolsforunity.vstuc-1.3.3\Analyzers\Microsoft.Unity.Analyzers.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Data\Tools\BuildPipeline\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
@@ -73,10 +72,13 @@
     <Compile Include="Assets\Editor\SurvivalZeroHudUpgrade.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep6Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroSwapPlayerCharacter.cs" />
+    <Compile Include="Assets\Editor\SurvivalZeroStep17Builder.cs" />
     <Compile Include="Assets\TutorialInfo\Editor\ReadmeEditor.cs" />
+    <Compile Include="Assets\Editor\SurvivalZeroStep18Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroLocomotionFix.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep4Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroEnvironmentUpgrade.cs" />
+    <Compile Include="Assets\Editor\SurvivalZeroStep19Builder.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

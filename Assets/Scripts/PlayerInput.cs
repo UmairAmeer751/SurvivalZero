@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class PlayerInput : MonoBehaviour
 {
@@ -50,7 +51,10 @@ public class PlayerInput : MonoBehaviour
         bool mobileJump = mobileJumpButton != null && mobileJumpButton.gameObject.activeInHierarchy && mobileJumpButton.ConsumePressed();
         bool mobileAttack = mobileAttackButton != null && mobileAttackButton.gameObject.activeInHierarchy && mobileAttackButton.ConsumePressed();
 
+        bool pointerOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+        bool mouseAttack = Input.GetMouseButtonDown(0) && !pointerOverUI;
+
         JumpPressed = Input.GetKeyDown(KeyCode.Space) || mobileJump;
-        AttackPressed = Input.GetMouseButtonDown(0) || mobileAttack;
+        AttackPressed = mouseAttack || mobileAttack;
     }
 }
