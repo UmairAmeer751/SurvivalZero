@@ -4,6 +4,8 @@ using UnityEngine.AI;
 public class KeepFeetGrounded : MonoBehaviour
 {
     [SerializeField] private float soleOffset = 0.11f;
+    [SerializeField] private bool useFixedGroundY;
+    [SerializeField] private float fixedGroundY = 0.03f;
 
     private Animator animator;
     private Transform modelTransform;
@@ -87,6 +89,10 @@ public class KeepFeetGrounded : MonoBehaviour
             }
 
             targetBottomWorldY = transform.position.y - navMeshAgent.baseOffset;
+        }
+        else if (useFixedGroundY)
+        {
+            targetBottomWorldY = fixedGroundY;
         }
         else
         {

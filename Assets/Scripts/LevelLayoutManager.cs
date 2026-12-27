@@ -111,6 +111,7 @@ public class LevelLayoutManager : MonoBehaviour
 
         if (navMeshSurface != null)
         {
+            navMeshSurface.useGeometry = NavMeshCollectGeometry.PhysicsColliders;
             navMeshSurface.BuildNavMesh();
         }
     }

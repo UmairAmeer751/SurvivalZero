@@ -1,0 +1,10 @@
+# ninja log v5
+73	3025	8200655669714052	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	ab1341f3e8ae86ad
+48	3041	8200655669865441	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	935b0c32ff46003f
+1	3062	8200655670173961	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	5bc3bed39f97f06
+100	3069	8200655670184041	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	b572ab2acb38f6f4
+33	3160	8200655671154336	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	c34077d5da0e312f
+85	3498	8200655674540654	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	9626b6b72f19fd29
+60	3568	8200655675212581	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	e783e0ae4a2df50d
+18	3787	8200655677415941	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	88088e5d227d67b9
+3788	4004	8200655679638296	D:/CUI LHR/7th sem/GameDev/lab/Final_Project/final project/SurvivalZero/SurvivalZero/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/356h4z5z/obj/arm64-v8a/libgame.so	d6619ebf38a62bf7

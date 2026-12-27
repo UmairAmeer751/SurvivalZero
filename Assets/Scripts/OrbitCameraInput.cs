@@ -19,11 +19,13 @@ public class OrbitCameraInput : MonoBehaviour
 
     private CinemachineOrbitalFollow orbital;
     private CinemachineCamera cmCamera;
+    private PlayerInput playerInput;
 
     private void Awake()
     {
         orbital = GetComponent<CinemachineOrbitalFollow>();
         cmCamera = GetComponent<CinemachineCamera>();
+        playerInput = FindFirstObjectByType<PlayerInput>();
     }
 
     private void Start()
@@ -61,17 +63,23 @@ public class OrbitCameraInput : MonoBehaviour
             orbital.Radius = Mathf.Clamp(orbital.Radius - scroll * zoomSpeed, minRadius, maxRadius);
         }
 
-        if (!Input.GetMouseButton(1))
+        if (playerInput == null)
+        {
+            playerInput = FindFirstObjectByType<PlayerInput>();
+        }
+
+        Vector2 look = playerInput != null ? playerInput.LookInput : Vector2.zero;
+        if (look.sqrMagnitude < 0.000001f)
         {
             return;
         }
 
-        float mouseX = Input.GetAxis("Mouse X") * sensitivityX;
-        float mouseY = Input.GetAxis("Mouse Y") * sensitivityY;
+        float lookX = look.x * sensitivityX;
+        float lookY = look.y * sensitivityY;
 
-        orbital.HorizontalAxis.Value += mouseX;
+        orbital.HorizontalAxis.Value += lookX;
         orbital.VerticalAxis.Value = Mathf.Clamp(
-            orbital.VerticalAxis.Value - mouseY,
+            orbital.VerticalAxis.Value - lookY,
             orbital.VerticalAxis.Range.x,
             orbital.VerticalAxis.Range.y
         );

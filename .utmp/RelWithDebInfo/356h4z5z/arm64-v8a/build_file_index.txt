@@ -1,0 +1,2 @@
+D:\CUI LHR\7th sem\GameDev\lab\Final_Project\final project\SurvivalZero\SurvivalZero\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\CMakeLists.txt
+D:\CUI LHR\7th sem\GameDev\lab\Final_Project\final project\SurvivalZero\SurvivalZero\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\GameActivity\CMakeLists.txt

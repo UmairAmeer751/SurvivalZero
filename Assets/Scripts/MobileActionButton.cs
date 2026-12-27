@@ -17,6 +17,7 @@ public class MobileActionButton : MonoBehaviour, IPointerDownHandler, IPointerUp
 
     private Color normalColor = Color.white;
     private bool pressedThisFrame;
+    private int activePointerId = -1;
 
     public ActionType Action => actionType;
 
@@ -36,8 +37,25 @@ public class MobileActionButton : MonoBehaviour, IPointerDownHandler, IPointerUp
         gameObject.SetActive(shouldEnable);
     }
 
+    private void OnDisable()
+    {
+        activePointerId = -1;
+        pressedThisFrame = false;
+        transform.localScale = Vector3.one;
+        if (buttonImage != null)
+        {
+            buttonImage.color = normalColor;
+        }
+    }
+
     public void OnPointerDown(PointerEventData eventData)
     {
+        if (activePointerId != -1 && eventData.pointerId != activePointerId)
+        {
+            return;
+        }
+
+        activePointerId = eventData.pointerId;
         pressedThisFrame = true;
         transform.localScale = Vector3.one * 0.92f;
         if (buttonImage != null)
@@ -48,6 +66,12 @@ public class MobileActionButton : MonoBehaviour, IPointerDownHandler, IPointerUp
 
     public void OnPointerUp(PointerEventData eventData)
     {
+        if (eventData.pointerId != activePointerId)
+        {
+            return;
+        }
+
+        activePointerId = -1;
         transform.localScale = Vector3.one;
         if (buttonImage != null)
         {

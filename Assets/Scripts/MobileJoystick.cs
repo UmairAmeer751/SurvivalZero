@@ -18,6 +18,8 @@ public class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, 
     private static readonly Color WalkHandleColor = new Color(0.92f, 0.94f, 0.96f, 0.92f);
     private static readonly Color RunHandleColor = new Color(0.96f, 0.65f, 0.12f, 0.98f);
 
+    private int activePointerId = -1;
+
     public Vector2 Direction { get; private set; }
     public bool IsRunning { get; private set; }
     public bool IsDragging { get; private set; }
@@ -28,19 +30,46 @@ public class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, 
         gameObject.SetActive(shouldEnable);
     }
 
+    private void OnDisable()
+    {
+        ResetJoystick();
+    }
+
     public void OnPointerDown(PointerEventData eventData)
     {
+        if (IsDragging && eventData.pointerId != activePointerId)
+        {
+            return;
+        }
+
+        activePointerId = eventData.pointerId;
         IsDragging = true;
         UpdateJoystick(eventData);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
+        if (!IsDragging || eventData.pointerId != activePointerId)
+        {
+            return;
+        }
+
         UpdateJoystick(eventData);
     }
 
     public void OnPointerUp(PointerEventData eventData)
     {
+        if (eventData.pointerId != activePointerId)
+        {
+            return;
+        }
+
+        ResetJoystick();
+    }
+
+    private void ResetJoystick()
+    {
+        activePointerId = -1;
         IsDragging = false;
         Direction = Vector2.zero;
         IsRunning = false;
