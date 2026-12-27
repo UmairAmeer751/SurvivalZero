@@ -52,9 +52,11 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.4\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Scripts\LevelLayoutManager.cs" />
     <Compile Include="Assets\Scripts\ZombieAttack.cs" />
     <Compile Include="Assets\Scripts\MobileActionButton.cs" />
     <Compile Include="Assets\Scripts\ExitGate.cs" />
+    <Compile Include="Assets\Scripts\HazardFirePatch.cs" />
     <Compile Include="Assets\Scripts\MenuButtonHighlight.cs" />
     <Compile Include="Assets\Scripts\PauseController.cs" />
     <Compile Include="Assets\Scripts\PauseMenuController.cs" />
@@ -62,6 +64,7 @@
     <Compile Include="Assets\Scripts\ZombieHealth.cs" />
     <Compile Include="Assets\Scripts\PlayerAttack.cs" />
     <Compile Include="Assets\Scripts\LevelTheme.cs" />
+    <Compile Include="Assets\Scripts\KeepFeetGrounded.cs" />
     <Compile Include="Assets\Scripts\AxeGripAdjuster.cs" />
     <Compile Include="Assets\Scripts\AudioManager.cs" />
     <Compile Include="Assets\Scripts\HeartRespawner.cs" />

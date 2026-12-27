@@ -14,19 +14,39 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpHeight = 1.2f;
     [SerializeField] private float gravity = -20f;
 
+    [Header("Crouch")]
+    [SerializeField] private float crouchSpeed = 2.2f;
+    [SerializeField] private float crouchHeight = 1.0f;
+    [SerializeField] private Vector3 crouchCenter = new Vector3(0f, 0.5f, 0f);
+
     private CharacterController controller;
     private PlayerInput input;
     private Transform cameraTransform;
+    private Transform visualTransform;
     private Animator animator;
 
     private Vector3 horizontalVelocity;
     private float verticalVelocity;
+    private bool isCrouching;
+    private float standingHeight;
+    private Vector3 standingCenter;
+    private float standingBottomLocalY;
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
         input = GetComponent<PlayerInput>();
         animator = GetComponentInChildren<Animator>();
+        visualTransform = transform.Find("Visual");
+        if (visualTransform == null && animator != null)
+        {
+            visualTransform = animator.transform;
+        }
+
+        standingHeight = controller.height;
+        standingCenter = controller.center;
+        standingBottomLocalY = standingCenter.y - standingHeight * 0.5f;
+        AlignVisualToBottom();
     }
 
     private void Start()
@@ -39,14 +59,71 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        HandleCrouchToggle();
         Move();
+    }
+
+    private void HandleCrouchToggle()
+    {
+        if (!input.CrouchPressed)
+        {
+            return;
+        }
+
+        if (!isCrouching)
+        {
+            isCrouching = true;
+            ApplyControllerHeight(crouchHeight);
+        }
+        else if (CanStandUp())
+        {
+            isCrouching = false;
+            ApplyControllerHeight(standingHeight);
+        }
+    }
+
+    private void ApplyControllerHeight(float targetHeight)
+    {
+        controller.height = targetHeight;
+        controller.center = new Vector3(
+            standingCenter.x,
+            standingBottomLocalY + targetHeight * 0.5f,
+            standingCenter.z);
+        AlignVisualToBottom();
+    }
+
+    private void AlignVisualToBottom()
+    {
+        if (visualTransform != null)
+        {
+            visualTransform.localPosition = new Vector3(
+                visualTransform.localPosition.x,
+                standingBottomLocalY,
+                visualTransform.localPosition.z);
+        }
+    }
+
+    private bool CanStandUp()
+    {
+        float radius = Mathf.Max(0.1f, controller.radius * 0.9f);
+        Vector3 bottom = transform.position + Vector3.up * (standingBottomLocalY + radius + 0.05f);
+        Vector3 top = transform.position + Vector3.up * (standingBottomLocalY + standingHeight - radius);
+        Collider[] hits = Physics.OverlapCapsule(bottom, top, radius, ~0, QueryTriggerInteraction.Ignore);
+        foreach (Collider col in hits)
+        {
+            if (col != null && col != controller && !col.transform.IsChildOf(transform))
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     private void Move()
     {
         Vector3 moveDir = GetCameraRelativeDirection(input.MoveInput);
 
-        float targetSpeed = input.SprintHeld ? sprintSpeed : walkSpeed;
+        float targetSpeed = isCrouching ? crouchSpeed : (input.SprintHeld ? sprintSpeed : walkSpeed);
         Vector3 targetVelocity = moveDir * targetSpeed;
         float rate = moveDir.sqrMagnitude > 0.001f ? acceleration : deceleration;
 
@@ -76,6 +153,7 @@ public class PlayerController : MonoBehaviour
         if (animator != null)
         {
             animator.SetFloat("forwardSpeed", horizontalVelocity.magnitude);
+            animator.SetBool("isCrouching", isCrouching);
         }
     }
 

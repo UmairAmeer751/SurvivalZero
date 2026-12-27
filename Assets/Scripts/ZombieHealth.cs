@@ -18,6 +18,12 @@ public class ZombieHealth : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
     }
 
+    public void SetMaxHits(int hits)
+    {
+        maxHits = Mathf.Max(1, hits);
+        currentHits = maxHits;
+    }
+
     public void TakeHit(int amount = 1)
     {
         if (IsDead || amount <= 0)

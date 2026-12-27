@@ -222,6 +222,19 @@ public class LevelTheme : MonoBehaviour
             }
         }
 
+        GameObject layoutsRoot = GameObject.Find("LevelLayoutsStep20");
+        if (layoutsRoot != null)
+        {
+            foreach (Renderer r in layoutsRoot.GetComponentsInChildren<Renderer>(false))
+            {
+                string n = r.gameObject.name;
+                if (n.Contains("Wall") || n.Contains("House") || n.Contains("Tower") || n.Contains("Building") || n.Contains("Maze"))
+                {
+                    buildingRenderers.Add(r);
+                }
+            }
+        }
+
         string[] wallNames = { "Wall_North", "Wall_South", "Wall_East", "Wall_West", "House_NW", "House_NE", "House_SW", "House_SE" };
         foreach (string wName in wallNames)
         {

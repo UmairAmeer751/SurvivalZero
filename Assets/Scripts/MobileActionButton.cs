@@ -7,7 +7,8 @@ public class MobileActionButton : MonoBehaviour, IPointerDownHandler, IPointerUp
     public enum ActionType
     {
         Jump,
-        Attack
+        Attack,
+        Crouch
     }
 
     [SerializeField] private ActionType actionType = ActionType.Attack;
