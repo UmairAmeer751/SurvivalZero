@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 8).
+// Decorates Level01 with town roads, houses, trees, cars, lamps, and rebakes NavMesh.
 using System.IO;
 using Unity.AI.Navigation;
 using UnityEditor;
@@ -10,6 +12,7 @@ public static class SurvivalZeroStep8Builder
     private const string Level01Path = "Assets/Scenes/Level01.unity";
     private const string TownMatFolder = "Assets/Materials/Town";
 
+    // Runs the 'SurvivalZero/Build Step 8' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 8")]
     public static void BuildStep8()
     {
@@ -90,6 +93,7 @@ public static class SurvivalZeroStep8Builder
         Debug.Log("SurvivalZero Step 8 complete: Level01 decorated as a colorful small town and NavMesh rebaked.");
     }
 
+    // Helper method to build roads and grass.
     private static void BuildRoadsAndGrass(Transform parent, Material roadMat, Material lineMat, Material grassMat)
     {
         CreateDecoBox("Grass_NW", parent, new Vector3(-16.5f, 0.005f, 17.5f), new Vector3(25f, 0.01f, 23f), grassMat, false);
@@ -119,6 +123,7 @@ public static class SurvivalZeroStep8Builder
         }
     }
 
+    // Helper method to dress existing buildings.
     private static void DressExistingBuildings(Transform parent, Material roof1, Material roof2, Material roof3, Material doorMat, Material winMat)
     {
         AddHouseDetails("Building_01_Details", parent, new Vector3(-14f, 0f, 12f), new Vector3(8f, 6f, 8f), roof1, doorMat, winMat, Vector3.right);
@@ -126,6 +131,7 @@ public static class SurvivalZeroStep8Builder
         AddHouseDetails("Building_03_Details", parent, new Vector3(-16f, 0f, -14f), new Vector3(7f, 5f, 9f), roof3, doorMat, winMat, Vector3.right);
     }
 
+    // Helper method to build corner houses.
     private static void BuildCornerHouses(Transform parent, Material[] wallMats, Material roof1, Material roof2, Material roof3, Material doorMat, Material winMat)
     {
         CreateHouse("House_NW", parent, new Vector3(-23f, 0f, 23f), new Vector3(7f, 4.5f, 6f), wallMats[0], roof2, doorMat, winMat, Vector3.back);
@@ -134,12 +140,14 @@ public static class SurvivalZeroStep8Builder
         CreateHouse("House_SE", parent, new Vector3(23f, 0f, -22f), new Vector3(7f, 5f, 6f), wallMats[3], roof1, doorMat, winMat, Vector3.forward);
     }
 
+    // Helper method to create house.
     private static void CreateHouse(string name, Transform parent, Vector3 groundPos, Vector3 size, Material wallMat, Material roofMat, Material doorMat, Material winMat, Vector3 frontDir)
     {
         GameObject house = CreateDecoBox(name, parent, groundPos + new Vector3(0f, size.y * 0.5f, 0f), size, wallMat, true);
         AddHouseDetails(name + "_Details", house.transform, groundPos, size, roofMat, doorMat, winMat, frontDir);
     }
 
+    // Helper method to add house details.
     private static void AddHouseDetails(string name, Transform parent, Vector3 groundPos, Vector3 size, Material roofMat, Material doorMat, Material winMat, Vector3 frontDir)
     {
         GameObject details = new GameObject(name);
@@ -160,6 +168,7 @@ public static class SurvivalZeroStep8Builder
         CreateDecoBox("Window_R", details.transform, groundPos + frontDir * offset - sideAxis * 1.8f + new Vector3(0f, 2.6f, 0f), winScale, winMat, false);
     }
 
+    // Helper method to build trees.
     private static void BuildTrees(Transform parent, Material trunkMat, Material leafMat)
     {
         Vector3[] treePositions =
@@ -187,6 +196,7 @@ public static class SurvivalZeroStep8Builder
         }
     }
 
+    // Helper method to build parked cars.
     private static void BuildParkedCars(Transform parent, Material[] carMats, Material tireMat, Material windowMat)
     {
         CreateCar("Car_01", parent, new Vector3(-4.4f, 0f, 12f), 0f, carMats[0], tireMat, windowMat);
@@ -194,6 +204,7 @@ public static class SurvivalZeroStep8Builder
         CreateCar("Car_03", parent, new Vector3(19f, 0f, 4.8f), -90f, carMats[2], tireMat, windowMat);
     }
 
+    // Helper method to create car.
     private static void CreateCar(string name, Transform parent, Vector3 pos, float yRot, Material bodyMat, Material tireMat, Material winMat)
     {
         GameObject car = new GameObject(name);
@@ -222,6 +233,7 @@ public static class SurvivalZeroStep8Builder
         car.transform.rotation = Quaternion.Euler(0f, yRot, 0f);
     }
 
+    // Helper method to build street lamps.
     private static void BuildStreetLamps(Transform parent, Material poleMat, Material glowMat)
     {
         float[] zPoints = { -18f, -6f, 10f, 20f };
@@ -233,6 +245,7 @@ public static class SurvivalZeroStep8Builder
         }
     }
 
+    // Helper method to create lamp.
     private static void CreateLamp(string name, Transform parent, Vector3 pos, float inwardSign, Material poleMat, Material glowMat)
     {
         GameObject lamp = new GameObject(name);
@@ -244,12 +257,14 @@ public static class SurvivalZeroStep8Builder
         CreateDecoBox("Bulb", lamp.transform, pos + new Vector3(inwardSign * 0.85f, 4.2f, 0f), new Vector3(0.35f, 0.2f, 0.35f), glowMat, false);
     }
 
+    // Helper method to build fences.
     private static void BuildFences(Transform parent, Material woodMat)
     {
         BuildFenceRow("Fence_NW", parent, new Vector3(-20f, 0f, 18f), Vector3.right, 4, woodMat);
         BuildFenceRow("Fence_SE", parent, new Vector3(18f, 0f, -17f), Vector3.right, 4, woodMat);
     }
 
+    // Helper method to build fence row.
     private static void BuildFenceRow(string name, Transform parent, Vector3 start, Vector3 dir, int segments, Material mat)
     {
         GameObject fence = new GameObject(name);
@@ -268,6 +283,7 @@ public static class SurvivalZeroStep8Builder
         }
     }
 
+    // Helper method to build crates and barrels.
     private static void BuildCratesAndBarrels(Transform parent, Material crateMat, Material barrelMat)
     {
         CreateDecoBox("Crate_01", parent, new Vector3(-9.2f, 0.5f, 14f), Vector3.one, crateMat, true);
@@ -280,6 +296,7 @@ public static class SurvivalZeroStep8Builder
         CreateDecoCylinder("Barrel_03", parent, new Vector3(18f, 0.55f, -14.5f), new Vector3(0.75f, 0.55f, 0.75f), barrelMat, true);
     }
 
+    // Helper method to create deco box.
     private static GameObject CreateDecoBox(string name, Transform parent, Vector3 pos, Vector3 scale, Material mat, bool withCollider, bool local = false)
     {
         GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -297,6 +314,7 @@ public static class SurvivalZeroStep8Builder
         return obj;
     }
 
+    // Helper method to create deco cylinder.
     private static GameObject CreateDecoCylinder(string name, Transform parent, Vector3 pos, Vector3 scale, Material mat, bool withCollider, bool local = false)
     {
         GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -314,6 +332,7 @@ public static class SurvivalZeroStep8Builder
         return obj;
     }
 
+    // Helper method to create deco sphere.
     private static GameObject CreateDecoSphere(string name, Transform parent, Vector3 pos, Vector3 scale, Material mat, bool withCollider)
     {
         GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Sphere);
@@ -330,6 +349,7 @@ public static class SurvivalZeroStep8Builder
         return obj;
     }
 
+    // Helper method to create mat.
     private static Material CreateMat(string name, Color color)
     {
         string path = $"{TownMatFolder}/{name}.mat";
@@ -353,6 +373,7 @@ public static class SurvivalZeroStep8Builder
         return mat;
     }
 
+    // Helper method to ensure folder.
     private static void EnsureFolder(string parent, string folderName)
     {
         string fullPath = $"{parent}/{folderName}";

@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Upgrade Health & Score HUD / Add Mobile Controls).
+// Builds the health/score HUD cards, mobile joystick, and Jump/Attack buttons.
 using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -15,6 +17,7 @@ public static class SurvivalZeroHudUpgrade
     private static readonly Color BarTrackColor = new Color(0.10f, 0.12f, 0.14f, 0.95f);
     private static readonly Color CoinGold = new Color(1.0f, 0.82f, 0.32f, 1f);
 
+    // Runs the 'SurvivalZero/Upgrade Health & Score HUD' Editor menu action.
     [MenuItem("SurvivalZero/Upgrade Health & Score HUD")]
     public static void UpgradeHud()
     {
@@ -143,6 +146,7 @@ public static class SurvivalZeroHudUpgrade
         Debug.Log("SurvivalZero: Health and Score HUD upgraded.");
     }
 
+    // Runs the 'SurvivalZero/Add Mobile Controls (Joystick + Jump/Attack)' Editor menu action.
     [MenuItem("SurvivalZero/Add Mobile Controls (Joystick + Jump/Attack)")]
     public static void AddMobileJoystickOnly()
     {
@@ -167,6 +171,7 @@ public static class SurvivalZeroHudUpgrade
         Debug.Log("SurvivalZero: Mobile-only joystick, Jump, and Attack buttons added to HUDCanvas.");
     }
 
+    // Helper method to create mobile action buttons.
     private static void CreateMobileActionButtons(Transform root, Font font)
     {
         DestroyIfExists(root, "MobileAttackButton");
@@ -212,6 +217,7 @@ public static class SurvivalZeroHudUpgrade
         }
     }
 
+    // Helper method to create round action button.
     private static MobileActionButton CreateRoundActionButton(
         string name,
         Transform root,
@@ -252,6 +258,7 @@ public static class SurvivalZeroHudUpgrade
         return actionBtn;
     }
 
+    // Helper method to create mobile joystick.
     private static void CreateMobileJoystick(Transform root)
     {
         DestroyIfExists(root, "MobileJoystick");
@@ -313,6 +320,7 @@ public static class SurvivalZeroHudUpgrade
         }
     }
 
+    // Helper method to create circle sprite.
     private static Sprite CreateCircleSprite(string fileName, int size, Color fill, Color border)
     {
         const string uiTexFolder = "Assets/Textures/UI";
@@ -363,12 +371,14 @@ public static class SurvivalZeroHudUpgrade
         return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
     }
 
+    // Helper method to create white sprite.
     private static Sprite CreateWhiteSprite()
     {
         Texture2D tex = Texture2D.whiteTexture;
         return Sprite.Create(tex, new Rect(0f, 0f, tex.width, tex.height), new Vector2(0.5f, 0.5f));
     }
 
+    // Helper method to create panel.
     private static GameObject CreatePanel(
         string name,
         Transform parent,
@@ -396,6 +406,7 @@ public static class SurvivalZeroHudUpgrade
         return go;
     }
 
+    // Helper method to create styled text.
     private static Text CreateStyledText(
         string name,
         Transform parent,
@@ -439,6 +450,7 @@ public static class SurvivalZeroHudUpgrade
         return text;
     }
 
+    // Helper method to destroy if exists.
     private static void DestroyIfExists(Transform parent, string childName)
     {
         Transform existing = parent.Find(childName);
@@ -448,6 +460,7 @@ public static class SurvivalZeroHudUpgrade
         }
     }
 
+    // Helper method to get builtin font.
     private static Font GetBuiltinFont()
     {
         Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");

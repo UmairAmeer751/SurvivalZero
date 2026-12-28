@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Fix Player Walk & Zombie Movement).
+// Configures player walk/run BlendTree and zombie shambling animations.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -18,6 +20,7 @@ public static class SurvivalZeroLocomotionFix
     private const string ZombieIdleFbx = "Assets/models/Zombie/zombie idle.fbx";
     private const string ZombieRunFbx = "Assets/models/Zombie/zombie run.fbx";
 
+    // Runs the 'SurvivalZero/Fix Player Walk & Zombie Movement' Editor menu action.
     [MenuItem("SurvivalZero/Fix Player Walk & Zombie Movement")]
     public static void ApplyLocomotionFix()
     {
@@ -29,6 +32,7 @@ public static class SurvivalZeroLocomotionFix
         Debug.Log("SurvivalZero: Player normal walk BlendTree and Zombie shambling movement configured.");
     }
 
+    // Helper method to fix player walk blend tree.
     private static void FixPlayerWalkBlendTree()
     {
         Avatar playerAvatar = ResolvePlayerAvatar();
@@ -94,6 +98,7 @@ public static class SurvivalZeroLocomotionFix
         }
     }
 
+    // Helper method to fix zombie locomotion and prefab.
     private static void FixZombieLocomotionAndPrefab()
     {
         AnimationClip idleClip = LoadFirstClip(ZombieIdleFbx);
@@ -147,6 +152,7 @@ public static class SurvivalZeroLocomotionFix
         }
     }
 
+    // Helper method to resolve player avatar.
     private static Avatar ResolvePlayerAvatar()
     {
         // Prefer any non-X-Bot character avatar in Assets/models/Player/ if present
@@ -173,6 +179,7 @@ public static class SurvivalZeroLocomotionFix
         return LoadAvatar(DefaultPlayerFbx);
     }
 
+    // Helper method to configure clip.
     private static void ConfigureClip(string fbxPath, Avatar sourceAvatar, bool loop)
     {
         if (!File.Exists(fbxPath))
@@ -209,6 +216,7 @@ public static class SurvivalZeroLocomotionFix
         importer.SaveAndReimport();
     }
 
+    // Helper method to ensure trigger parameter.
     private static void EnsureTriggerParameter(AnimatorController controller, string paramName)
     {
         foreach (AnimatorControllerParameter p in controller.parameters)
@@ -222,6 +230,7 @@ public static class SurvivalZeroLocomotionFix
         controller.AddParameter(paramName, AnimatorControllerParameterType.Trigger);
     }
 
+    // Helper method to find state.
     private static AnimatorState FindState(AnimatorStateMachine sm, string stateName)
     {
         foreach (ChildAnimatorState child in sm.states)
@@ -235,6 +244,7 @@ public static class SurvivalZeroLocomotionFix
         return null;
     }
 
+    // Helper method to load avatar.
     private static Avatar LoadAvatar(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))
@@ -248,6 +258,7 @@ public static class SurvivalZeroLocomotionFix
         return null;
     }
 
+    // Helper method to load first clip.
     private static AnimationClip LoadFirstClip(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))

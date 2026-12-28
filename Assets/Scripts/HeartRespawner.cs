@@ -1,3 +1,5 @@
+// Respawns picked-up medkit hearts at a free location after a short delay.
+// Used in Level01 to keep healing hearts available during a level.
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,11 +18,13 @@ public class HeartRespawner : MonoBehaviour
         new Vector3(14f, 0.5f, -18f)
     };
 
+    // Starts the respawn timer for a collected heart.
     public void ScheduleRespawn(GameObject heartObj)
     {
         StartCoroutine(RespawnRoutine(heartObj));
     }
 
+    // Hides the heart, waits for respawnDelay, then places it at a free spot.
     private IEnumerator RespawnRoutine(GameObject heartObj)
     {
         SetHeartActive(heartObj, false);
@@ -36,6 +40,7 @@ public class HeartRespawner : MonoBehaviour
         SetHeartActive(heartObj, true);
     }
 
+    // Chooses a spawn point that does not already have an active heart.
     private Vector3 PickFreePosition(GameObject self)
     {
         List<Vector3> freePoints = new List<Vector3>();
@@ -72,6 +77,7 @@ public class HeartRespawner : MonoBehaviour
         return SpawnPoints[Random.Range(0, SpawnPoints.Length)];
     }
 
+    // Enables or disables the heart's collider, visual mesh, and pickup flag.
     private static void SetHeartActive(GameObject heartObj, bool active)
     {
         Collider col = heartObj.GetComponent<Collider>();

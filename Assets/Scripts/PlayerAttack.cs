@@ -1,3 +1,5 @@
+// Runs the player's 3-hit melee axe combo, lunge, knockback, and zombie hit detection.
+// Used on the Player object in Level01.
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
@@ -26,6 +28,7 @@ public class PlayerAttack : MonoBehaviour
     private float lastAttackTime;
     private int comboStep;
 
+    // Caches input, animator, and character controller references.
     private void Awake()
     {
         input = GetComponent<PlayerInput>();
@@ -33,6 +36,7 @@ public class PlayerAttack : MonoBehaviour
         characterController = GetComponent<CharacterController>();
     }
 
+    // Starts the next combo swing when attack is pressed and cooldown is ready.
     private void Update()
     {
         if (Time.timeScale == 0f || !input.AttackPressed || Time.time < nextAttackTime)
@@ -62,7 +66,7 @@ public class PlayerAttack : MonoBehaviour
         {
             if (animator.layerCount > 1)
             {
-                animator.SetLayerWeight(1, 0f);
+                animator.SetLayerWeight(1, 1f);
             }
             animator.SetInteger("attackIndex", currentStep);
             animator.SetTrigger("attack");
@@ -71,6 +75,7 @@ public class PlayerAttack : MonoBehaviour
         StartCoroutine(PerformSwingRoutine(currentStep));
     }
 
+    // Lunges forward slightly, waits for the hit moment, and damages zombies in front.
     private IEnumerator PerformSwingRoutine(int step)
     {
         // Smooth forward step into the axe swing
@@ -102,6 +107,7 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
+    // Briefly slows time on the 3rd combo hit for stronger impact feel.
     private IEnumerator MicroHitStop(float duration)
     {
         Time.timeScale = 0.15f;
@@ -112,6 +118,7 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
+    // Rotates the player toward the closest living zombie within swing range.
     private void FaceNearestZombieInRange()
     {
         ZombieHealth[] zombies = FindObjectsByType<ZombieHealth>(FindObjectsSortMode.None);
@@ -146,6 +153,7 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
+    // Damages and knocks back zombies within range and in front of the player.
     private bool HitZombiesInFront(int damage, float pushDistance)
     {
         bool hitAny = false;
@@ -187,6 +195,7 @@ public class PlayerAttack : MonoBehaviour
         return hitAny;
     }
 
+    // Pauses a zombie's NavMeshAgent briefly after being hit.
     private IEnumerator StaggerZombie(NavMeshAgent agent)
     {
         if (agent == null || !agent.enabled || !agent.isOnNavMesh)

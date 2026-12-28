@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 23).
+// Attaches KeepFeetGrounded to Player and Zombie prefab and aligns ground layers.
 using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -9,6 +11,7 @@ public static class SurvivalZeroStep23Builder
     private const string Level01Path = "Assets/Scenes/Level01.unity";
     private const string ZombiePrefabPath = "Assets/Prefabs/Zombie.prefab";
 
+    // Runs the 'SurvivalZero/Build Step 23' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 23")]
     public static void BuildStep23()
     {
@@ -27,6 +30,7 @@ public static class SurvivalZeroStep23Builder
         Debug.Log("SurvivalZero Step 23 complete: KeepFeetGrounded attached to Player & Zombie prefab, and road/ground layers verified flush with colliders.");
     }
 
+    // Helper method to attach to player and check ground.
     private static void AttachToPlayerAndCheckGround()
     {
         Scene scene = EditorSceneManager.OpenScene(Level01Path, OpenSceneMode.Single);
@@ -80,6 +84,7 @@ public static class SurvivalZeroStep23Builder
         EditorSceneManager.SaveScene(scene, Level01Path);
     }
 
+    // Helper method to attach to zombie prefab.
     private static void AttachToZombiePrefab()
     {
         if (!File.Exists(ZombiePrefabPath))

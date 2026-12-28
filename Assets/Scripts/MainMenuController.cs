@@ -1,3 +1,5 @@
+// Controls the Main Menu buttons, level selection, sub-panels, and progress reset.
+// Used in the MainMenu scene.
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -11,12 +13,14 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private GameObject controlsPanel;
     [SerializeField] private Text unlockedStatusText;
 
+    // Closes sub-panels and updates level button states when the menu opens.
     private void Start()
     {
         CloseSubPanels();
         RefreshLevelButtons();
     }
 
+    // Closes open sub-panels when the Escape key is pressed.
     private void Update()
     {
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -25,16 +29,19 @@ public class MainMenuController : MonoBehaviour
         }
     }
 
+    // Starts the game from Level 1.
     public void PlayGame()
     {
         SelectLevel(1);
     }
 
+    // Starts the highest level the player has unlocked.
     public void PlayLatestUnlockedLevel()
     {
         SelectLevel(LevelData.GetUnlockedLevel());
     }
 
+    // Loads Level01 for the chosen level number if it is unlocked.
     public void SelectLevel(int level)
     {
         if (level > LevelData.GetUnlockedLevel())
@@ -47,6 +54,7 @@ public class MainMenuController : MonoBehaviour
         SceneManager.LoadScene("Level01");
     }
 
+    // Shows or hides the level selection panel.
     public void ToggleLevelSelectPanel()
     {
         if (levelSelectPanel == null)
@@ -60,6 +68,7 @@ public class MainMenuController : MonoBehaviour
         RefreshLevelButtons();
     }
 
+    // Shows or hides the controls help panel.
     public void ToggleControlsPanel()
     {
         if (controlsPanel == null)
@@ -72,6 +81,7 @@ public class MainMenuController : MonoBehaviour
         controlsPanel.SetActive(nextState);
     }
 
+    // Hides both the level select and controls panels.
     public void CloseSubPanels()
     {
         if (levelSelectPanel != null)
@@ -85,17 +95,20 @@ public class MainMenuController : MonoBehaviour
         }
     }
 
+    // Clears saved level progress and refreshes the level buttons.
     public void ResetProgress()
     {
         LevelData.ResetProgress();
         RefreshLevelButtons();
     }
 
+    // Exits the application.
     public void QuitGame()
     {
         Application.Quit();
     }
 
+    // Updates level button interactability and unlocked status text.
     private void RefreshLevelButtons()
     {
         int unlocked = LevelData.GetUnlockedLevel();

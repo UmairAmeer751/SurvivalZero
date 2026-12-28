@@ -1,3 +1,5 @@
+// Makes a point light flicker randomly like a real fire.
+// Used on fire props in Level01 and MainMenu.
 using System.Collections;
 using UnityEngine;
 
@@ -12,11 +14,13 @@ public class FlickeringFireLight : MonoBehaviour
     private Light fireLight;
     private Coroutine flickerCoroutine;
 
+    // Gets the Light component on this fire object.
     private void Awake()
     {
         fireLight = GetComponent<Light>();
     }
 
+    // Starts the flickering coroutine when the light becomes active.
     private void OnEnable()
     {
         if (fireLight != null && flickerCoroutine == null)
@@ -25,6 +29,7 @@ public class FlickeringFireLight : MonoBehaviour
         }
     }
 
+    // Stops the flickering coroutine when the light is disabled.
     private void OnDisable()
     {
         if (flickerCoroutine != null)
@@ -34,6 +39,7 @@ public class FlickeringFireLight : MonoBehaviour
         }
     }
 
+    // Changes the light intensity at short random intervals.
     private IEnumerator FlickerRoutine()
     {
         while (true)

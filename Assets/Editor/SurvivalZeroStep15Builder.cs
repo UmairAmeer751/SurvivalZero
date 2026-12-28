@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 15).
+// Moves the attack animation onto an UpperBody Animator layer with an Avatar Mask.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -10,6 +12,7 @@ public static class SurvivalZeroStep15Builder
     private const string PlayerAttackFbxPath = "Assets/Models/Player/standing melee attack horizontal.fbx";
     private const string UpperBodyLayerName = "UpperBody";
 
+    // Runs the 'SurvivalZero/Build Step 15' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 15")]
     public static void BuildStep15()
     {
@@ -41,6 +44,7 @@ public static class SurvivalZeroStep15Builder
         Debug.Log("SurvivalZero Step 15 complete: Attack moved to UpperBody Animator layer with Avatar Mask.");
     }
 
+    // Helper method to resolve attack clip.
     private static AnimationClip ResolveAttackClip(AnimatorController controller)
     {
         foreach (AnimatorControllerLayer layer in controller.layers)
@@ -68,6 +72,7 @@ public static class SurvivalZeroStep15Builder
         return null;
     }
 
+    // Helper method to create or update upper body mask.
     private static AvatarMask CreateOrUpdateUpperBodyMask()
     {
         AvatarMask mask = AssetDatabase.LoadAssetAtPath<AvatarMask>(UpperBodyMaskPath);
@@ -104,6 +109,7 @@ public static class SurvivalZeroStep15Builder
         return mask;
     }
 
+    // Helper method to remove attack from base layer.
     private static void RemoveAttackFromBaseLayer(AnimatorStateMachine baseSm)
     {
         AnimatorState attackState = FindState(baseSm, "Attack");
@@ -141,6 +147,7 @@ public static class SurvivalZeroStep15Builder
         baseSm.RemoveState(attackState);
     }
 
+    // Helper method to setup upper body layer.
     private static void SetupUpperBodyLayer(AnimatorController controller, AvatarMask mask, AnimationClip attackClip)
     {
         int upperIndex = FindLayerIndex(controller, UpperBodyLayerName);
@@ -210,6 +217,7 @@ public static class SurvivalZeroStep15Builder
         }
     }
 
+    // Helper method to find layer index.
     private static int FindLayerIndex(AnimatorController controller, string layerName)
     {
         AnimatorControllerLayer[] layers = controller.layers;
@@ -223,6 +231,7 @@ public static class SurvivalZeroStep15Builder
         return -1;
     }
 
+    // Helper method to find state.
     private static AnimatorState FindState(AnimatorStateMachine sm, string stateName)
     {
         foreach (ChildAnimatorState child in sm.states)
@@ -235,6 +244,7 @@ public static class SurvivalZeroStep15Builder
         return null;
     }
 
+    // Helper method to ensure trigger parameter.
     private static void EnsureTriggerParameter(AnimatorController controller, string paramName)
     {
         foreach (AnimatorControllerParameter param in controller.parameters)

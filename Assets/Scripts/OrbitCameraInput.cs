@@ -1,3 +1,5 @@
+// Rotates and zooms the Cinemachine camera around the player using PlayerInput.LookInput.
+// Used on the CinemachineCamera in Level01.
 using Unity.Cinemachine;
 using Unity.Cinemachine.TargetTracking;
 using UnityEngine;
@@ -21,6 +23,7 @@ public class OrbitCameraInput : MonoBehaviour
     private CinemachineCamera cmCamera;
     private PlayerInput playerInput;
 
+    // Caches the Cinemachine orbital components and finds PlayerInput.
     private void Awake()
     {
         orbital = GetComponent<CinemachineOrbitalFollow>();
@@ -28,6 +31,7 @@ public class OrbitCameraInput : MonoBehaviour
         playerInput = FindFirstObjectByType<PlayerInput>();
     }
 
+    // Sets initial camera distance, pitch limits, damping, and field of view.
     private void Start()
     {
         orbital.OrbitStyle = CinemachineOrbitalFollow.OrbitStyles.Sphere;
@@ -50,6 +54,7 @@ public class OrbitCameraInput : MonoBehaviour
         }
     }
 
+    // Applies scroll-wheel zoom and orbits the camera using PlayerInput.LookInput.
     private void Update()
     {
         if (Time.timeScale == 0f)

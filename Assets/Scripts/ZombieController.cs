@@ -1,3 +1,5 @@
+// Controls zombie AI movement using NavMeshAgent: chases the player or wanders slowly.
+// Used on the Zombie prefab in Level01.
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -19,6 +21,7 @@ public class ZombieController : MonoBehaviour
     private float wanderTimer;
     private float smoothedAnimSpeed;
 
+    // Caches NavMeshAgent and Animator, and randomizes shambling cadence.
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -28,6 +31,7 @@ public class ZombieController : MonoBehaviour
         wanderTimer = Random.Range(0.5f, wanderInterval);
     }
 
+    // Saves base speed and finds the Player transform.
     private void Start()
     {
         baseSpeed = agent.speed > 0.1f ? agent.speed : 2.5f;
@@ -39,6 +43,7 @@ public class ZombieController : MonoBehaviour
         }
     }
 
+    // Updates animation speed and either chases the player or wanders on the NavMesh.
     private void Update()
     {
         UpdateAnimatorSpeed();
@@ -77,6 +82,7 @@ public class ZombieController : MonoBehaviour
         }
     }
 
+    // Checks if the player is within detectRadius and the zombie's field of view.
     private bool CanSeePlayer(out float distance)
     {
         Vector3 toPlayer = player.position - transform.position;
@@ -92,6 +98,7 @@ public class ZombieController : MonoBehaviour
         return dot >= cosHalfAngle;
     }
 
+    // Smoothly rotates the zombie to face the target position.
     private void FaceTarget(Vector3 targetPos)
     {
         Vector3 dir = targetPos - transform.position;
@@ -105,6 +112,7 @@ public class ZombieController : MonoBehaviour
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, 6f * Time.deltaTime);
     }
 
+    // Smoothly updates the Animator's speed parameter from the NavMeshAgent velocity.
     private void UpdateAnimatorSpeed()
     {
         if (animator == null)

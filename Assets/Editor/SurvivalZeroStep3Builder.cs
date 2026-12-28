@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 3).
+// Creates MainMenu and PauseMenu scenes and adds scenes to Build Settings.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Events;
@@ -14,6 +16,7 @@ public static class SurvivalZeroStep3Builder
     private const string Level01Path = "Assets/Scenes/Level01.unity";
     private const string PauseMenuPath = "Assets/Scenes/PauseMenu.unity";
 
+    // Runs the 'SurvivalZero/Build Step 3' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 3")]
     public static void BuildStep3()
     {
@@ -35,6 +38,7 @@ public static class SurvivalZeroStep3Builder
         Debug.Log("SurvivalZero Step 3 built: MainMenu, PauseMenu, Level01 updated, Build Settings configured.");
     }
 
+    // Helper method to build main menu scene.
     private static void BuildMainMenuScene()
     {
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -63,6 +67,7 @@ public static class SurvivalZeroStep3Builder
         EditorSceneManager.SaveScene(scene, MainMenuPath);
     }
 
+    // Helper method to build pause menu scene.
     private static void BuildPauseMenuScene()
     {
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -90,6 +95,7 @@ public static class SurvivalZeroStep3Builder
         EditorSceneManager.SaveScene(scene, PauseMenuPath);
     }
 
+    // Helper method to update level01 with pause controller.
     private static void UpdateLevel01WithPauseController()
     {
         Scene levelScene = EditorSceneManager.OpenScene(Level01Path, OpenSceneMode.Single);
@@ -106,6 +112,7 @@ public static class SurvivalZeroStep3Builder
         EditorSceneManager.SaveScene(levelScene, Level01Path);
     }
 
+    // Helper method to update build settings.
     private static void UpdateBuildSettings()
     {
         EditorBuildSettings.scenes = new[]
@@ -116,6 +123,7 @@ public static class SurvivalZeroStep3Builder
         };
     }
 
+    // Helper method to create canvas.
     private static Canvas CreateCanvas(string name, int sortOrder)
     {
         GameObject canvasObj = new GameObject(name);
@@ -129,6 +137,7 @@ public static class SurvivalZeroStep3Builder
         return canvas;
     }
 
+    // Helper method to create centered text.
     private static void CreateCenteredText(string name, Transform parent, Font font, string content, Vector2 anchoredPos, int fontSize)
     {
         GameObject obj = new GameObject(name);
@@ -147,6 +156,7 @@ public static class SurvivalZeroStep3Builder
         txt.color = Color.white;
     }
 
+    // Helper method to create button.
     private static void CreateButton(string name, Transform parent, Font font, string label, Vector2 anchoredPos, UnityAction onClick)
     {
         GameObject btnObj = new GameObject(name);
@@ -166,6 +176,7 @@ public static class SurvivalZeroStep3Builder
         CreateCenteredText(name + "_Text", btnObj.transform, font, label, Vector2.zero, 24);
     }
 
+    // Helper method to get builtin font.
     private static Font GetBuiltinFont()
     {
         Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");

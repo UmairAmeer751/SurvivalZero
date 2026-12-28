@@ -1,3 +1,5 @@
+// Damages the player at a fixed interval when a zombie is within attack range.
+// Used on the Zombie prefab in Level01.
 using UnityEngine;
 
 public class ZombieAttack : MonoBehaviour
@@ -10,16 +12,19 @@ public class ZombieAttack : MonoBehaviour
     private Animator animator;
     private float nextAttackTime;
 
+    // Finds the zombie's Animator component.
     private void Awake()
     {
         animator = GetComponentInChildren<Animator>();
     }
 
+    // Sets the damage value used by this zombie (scaled by level).
     public void SetDamage(int newDamage)
     {
         damage = newDamage;
     }
 
+    // Finds the PlayerHealth component on the Player object.
     private void Start()
     {
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
@@ -29,6 +34,7 @@ public class ZombieAttack : MonoBehaviour
         }
     }
 
+    // Attacks the player if within attackRange and the cooldown has passed.
     private void Update()
     {
         if (playerHealth == null || Time.time < nextAttackTime)

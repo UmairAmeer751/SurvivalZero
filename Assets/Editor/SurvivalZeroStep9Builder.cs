@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 9).
+// Updates coin and heart pickup visuals and attaches PickupSpinner.
 using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -10,6 +12,7 @@ public static class SurvivalZeroStep9Builder
     private const string Level01Path = "Assets/Scenes/Level01.unity";
     private const string MatFolder = "Assets/Materials";
 
+    // Runs the 'SurvivalZero/Build Step 9' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 9")]
     public static void BuildStep9()
     {
@@ -56,6 +59,7 @@ public static class SurvivalZeroStep9Builder
         Debug.Log("SurvivalZero Step 9 complete: Coins, Hearts, and HUD updated.");
     }
 
+    // Helper method to setup coin visual.
     private static void SetupCoinVisual(GameObject supplyObj, Material goldMat)
     {
         HideRootRenderer(supplyObj);
@@ -73,6 +77,7 @@ public static class SurvivalZeroStep9Builder
         EnsureSpinner(supplyObj);
     }
 
+    // Helper method to setup heart visual.
     private static void SetupHeartVisual(GameObject medkitObj, Material heartMat)
     {
         HideRootRenderer(medkitObj);
@@ -106,6 +111,7 @@ public static class SurvivalZeroStep9Builder
         EnsureSpinner(medkitObj);
     }
 
+    // Helper method to hide root renderer.
     private static void HideRootRenderer(GameObject obj)
     {
         MeshRenderer mr = obj.GetComponent<MeshRenderer>();
@@ -115,6 +121,7 @@ public static class SurvivalZeroStep9Builder
         }
     }
 
+    // Helper method to reset visual child.
     private static Transform ResetVisualChild(GameObject parent)
     {
         Transform existing = parent.transform.Find("Visual");
@@ -130,6 +137,7 @@ public static class SurvivalZeroStep9Builder
         return visual.transform;
     }
 
+    // Helper method to ensure spinner.
     private static void EnsureSpinner(GameObject obj)
     {
         if (obj.GetComponent<PickupSpinner>() == null)
@@ -138,6 +146,7 @@ public static class SurvivalZeroStep9Builder
         }
     }
 
+    // Helper method to create or load material.
     private static Material CreateOrLoadMaterial(string name, Color color, float metallic, float smoothness)
     {
         string path = $"{MatFolder}/{name}.mat";
@@ -166,6 +175,7 @@ public static class SurvivalZeroStep9Builder
         return mat;
     }
 
+    // Helper method to ensure folder.
     private static void EnsureFolder(string parent, string folderName)
     {
         string fullPath = $"{parent}/{folderName}";

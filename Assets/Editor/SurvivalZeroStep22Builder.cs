@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 22).
+// Fixes crouch animation root height, collider alignment, and rebakes NavMesh.
 using System.IO;
 using Unity.AI.Navigation;
 using UnityEditor;
@@ -14,6 +16,7 @@ public static class SurvivalZeroStep22Builder
     private const string CrouchIdleFbx = "Assets/models/Player/crouch idle.fbx";
     private const string CrouchWalkFbx = "Assets/models/Player/standing walk forward.fbx";
 
+    // Runs the 'SurvivalZero/Build Step 22' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 22")]
     public static void BuildStep22()
     {
@@ -32,6 +35,7 @@ public static class SurvivalZeroStep22Builder
         Debug.Log("SurvivalZero Step 22 complete: Crouch clips baked to Feet Y (XZ unbaked), CharacterController bottom & feet aligned, jumpable colliders matched to visual tops, and NavMesh rebuilt.");
     }
 
+    // Helper method to fix crouch clips and animator.
     private static void FixCrouchClipsAndAnimator()
     {
         Avatar playerAvatar = ResolvePlayerAvatar();
@@ -74,6 +78,7 @@ public static class SurvivalZeroStep22Builder
         }
     }
 
+    // Helper method to configure crouch clip.
     private static void ConfigureCrouchClip(string fbxPath, Avatar avatar)
     {
         ModelImporter importer = AssetImporter.GetAtPath(fbxPath) as ModelImporter;
@@ -102,6 +107,7 @@ public static class SurvivalZeroStep22Builder
         importer.SaveAndReimport();
     }
 
+    // Helper method to fix level01 player and colliders.
     private static void FixLevel01PlayerAndColliders()
     {
         Scene scene = EditorSceneManager.OpenScene(Level01Path, OpenSceneMode.Single);
@@ -154,6 +160,7 @@ public static class SurvivalZeroStep22Builder
         EditorSceneManager.SaveScene(scene, Level01Path);
     }
 
+    // Helper method to fix hierarchy colliders.
     private static void FixHierarchyColliders(Transform root, bool addMissingRoofColliders)
     {
         foreach (Transform tr in root.GetComponentsInChildren<Transform>(true))
@@ -212,6 +219,7 @@ public static class SurvivalZeroStep22Builder
         }
     }
 
+    // Helper method to resolve player avatar.
     private static Avatar ResolvePlayerAvatar()
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(DefaultPlayerFbx))
@@ -221,6 +229,7 @@ public static class SurvivalZeroStep22Builder
         return null;
     }
 
+    // Helper method to load first clip.
     private static AnimationClip LoadFirstClip(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))

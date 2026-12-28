@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 6).
+// Applies the X Bot humanoid character and Idle/Run BlendTree to the player.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -13,6 +15,7 @@ public static class SurvivalZeroStep6Builder
     private const string RunFbxPath = "Assets/Models/unarmed run forward.fbx";
     private const string ControllerPath = "Assets/Animations/PlayerHumanoidAnimator.controller";
 
+    // Runs the 'SurvivalZero/Build Step 6' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 6")]
     public static void BuildStep6()
     {
@@ -61,6 +64,7 @@ public static class SurvivalZeroStep6Builder
         Debug.Log("SurvivalZero Step 6 complete: X Bot with Humanoid Idle/Run Blend Tree applied.");
     }
 
+    // Helper method to configure character fbx.
     private static void ConfigureCharacterFbx(string fbxPath)
     {
         ModelImporter importer = AssetImporter.GetAtPath(fbxPath) as ModelImporter;
@@ -74,6 +78,7 @@ public static class SurvivalZeroStep6Builder
         importer.SaveAndReimport();
     }
 
+    // Helper method to configure animation fbx.
     private static void ConfigureAnimationFbx(string fbxPath, Avatar sourceAvatar)
     {
         ModelImporter importer = AssetImporter.GetAtPath(fbxPath) as ModelImporter;
@@ -105,6 +110,7 @@ public static class SurvivalZeroStep6Builder
         importer.SaveAndReimport();
     }
 
+    // Helper method to load avatar.
     private static Avatar LoadAvatar(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))
@@ -117,6 +123,7 @@ public static class SurvivalZeroStep6Builder
         return null;
     }
 
+    // Helper method to load first clip.
     private static AnimationClip LoadFirstClip(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))
@@ -129,6 +136,7 @@ public static class SurvivalZeroStep6Builder
         return null;
     }
 
+    // Helper method to create humanoid controller.
     private static AnimatorController CreateHumanoidController(AnimationClip idleClip, AnimationClip runClip)
     {
         if (File.Exists(ControllerPath))
@@ -150,6 +158,7 @@ public static class SurvivalZeroStep6Builder
         return controller;
     }
 
+    // Helper method to setup player model.
     private static void SetupPlayerModel(string characterFbxPath, Avatar characterAvatar, AnimatorController animController)
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -199,6 +208,7 @@ public static class SurvivalZeroStep6Builder
         animator.runtimeAnimatorController = animController;
     }
 
+    // Helper method to ensure folder.
     private static void EnsureFolder(string parent, string folderName)
     {
         string fullPath = $"{parent}/{folderName}";

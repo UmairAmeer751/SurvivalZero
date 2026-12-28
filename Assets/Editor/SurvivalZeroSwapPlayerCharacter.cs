@@ -1,3 +1,5 @@
+// Editor window (SurvivalZero > Swap Player Character).
+// Lets you swap the player character FBX, convert materials, and retarget animations.
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
@@ -31,6 +33,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
     private bool retargetAnimations = true;
     private bool attachAxe = true;
 
+    // Runs the 'SurvivalZero/Swap Player Character' Editor menu action.
     [MenuItem("SurvivalZero/Swap Player Character")]
     public static void ShowWindow()
     {
@@ -39,6 +42,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         window.AutoDetectCharacterFbx();
     }
 
+    // Helper method to on enable.
     private void OnEnable()
     {
         if (characterModel == null)
@@ -47,6 +51,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         }
     }
 
+    // Draws the Editor window controls.
     private void OnGUI()
     {
         EditorGUILayout.Space(8f);
@@ -77,6 +82,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         }
     }
 
+    // Helper method to auto detect character fbx.
     private void AutoDetectCharacterFbx()
     {
         if (!AssetDatabase.IsValidFolder(PlayerModelsFolder))
@@ -102,6 +108,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         }
     }
 
+    // Helper method to swap character.
     public static void SwapCharacter(
         GameObject modelAsset,
         bool shouldExtractAndConvertUrp,
@@ -165,6 +172,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         Debug.Log($"SurvivalZero: Player character swapped to '{loadedModel.name}' in {Level01Path}.");
     }
 
+    // Helper method to configure model and materials.
     private static Avatar ConfigureModelAndMaterials(string assetPath, bool shouldExtractAndConvertUrp)
     {
         ModelImporter importer = AssetImporter.GetAtPath(assetPath) as ModelImporter;
@@ -193,6 +201,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         return LoadAvatar(assetPath);
     }
 
+    // Helper method to extract embedded materials.
     private static void ExtractEmbeddedMaterials(string modelAssetPath, string destinationFolder)
     {
         Object[] subAssets = AssetDatabase.LoadAllAssetsAtPath(modelAssetPath);
@@ -232,6 +241,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         }
     }
 
+    // Helper method to convert material to urp lit.
     private static void ConvertMaterialToUrpLit(Material mat)
     {
         if (mat == null)
@@ -275,6 +285,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         EditorUtility.SetDirty(mat);
     }
 
+    // Helper method to retarget player animations.
     private static void RetargetPlayerAnimations(Avatar sourceAvatar)
     {
         foreach (string animPath in AnimationFbxPaths)
@@ -297,6 +308,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         }
     }
 
+    // Helper method to replace player visual.
     private static bool ReplacePlayerVisual(GameObject modelAsset, Avatar characterAvatar, AnimatorController controller)
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -350,6 +362,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         return true;
     }
 
+    // Helper method to attach axe to player.
     private static void AttachAxeToPlayer()
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -419,6 +432,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         }
     }
 
+    // Helper method to load avatar.
     private static Avatar LoadAvatar(string assetPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(assetPath))
@@ -432,6 +446,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         return null;
     }
 
+    // Helper method to find deep child.
     private static Transform FindDeepChild(Transform parent, string nameContains)
     {
         foreach (Transform child in parent)
@@ -451,6 +466,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         return null;
     }
 
+    // Helper method to ensure folder path.
     private static void EnsureFolderPath(string folderPath)
     {
         string[] parts = folderPath.Split('/');
@@ -467,6 +483,7 @@ public class SurvivalZeroSwapPlayerCharacter : EditorWindow
         }
     }
 
+    // Helper method to sanitize file name.
     private static string SanitizeFileName(string name)
     {
         foreach (char c in Path.GetInvalidFileNameChars())

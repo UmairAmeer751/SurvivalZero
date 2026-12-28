@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 13).
+// Configures armed idle/run animations and attaches AxeGripAdjuster.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -13,6 +15,7 @@ public static class SurvivalZeroStep13Builder
     private const string ArmedRunFbxPath = "Assets/Models/Player/standing run forward.fbx";
     private const string PlayerControllerPath = "Assets/Animations/PlayerHumanoidAnimator.controller";
 
+    // Runs the 'SurvivalZero/Build Step 13' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 13")]
     public static void BuildStep13()
     {
@@ -58,6 +61,7 @@ public static class SurvivalZeroStep13Builder
         Debug.Log("SurvivalZero Step 13 complete: Armed idle/run clips and AxeGripAdjuster configured.");
     }
 
+    // Helper method to configure animation fbx.
     private static void ConfigureAnimationFbx(string fbxPath, Avatar sourceAvatar)
     {
         ModelImporter importer = AssetImporter.GetAtPath(fbxPath) as ModelImporter;
@@ -89,6 +93,7 @@ public static class SurvivalZeroStep13Builder
         importer.SaveAndReimport();
     }
 
+    // Helper method to update locomotion blend tree.
     private static void UpdateLocomotionBlendTree(AnimationClip idleClip, AnimationClip runClip)
     {
         AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(PlayerControllerPath);
@@ -118,6 +123,7 @@ public static class SurvivalZeroStep13Builder
         Debug.LogWarning("Locomotion BlendTree not found in PlayerHumanoidAnimator.controller.");
     }
 
+    // Helper method to attach axe grip adjuster.
     private static void AttachAxeGripAdjuster()
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -144,6 +150,7 @@ public static class SurvivalZeroStep13Builder
         }
     }
 
+    // Helper method to find deep child.
     private static Transform FindDeepChild(Transform parent, string exactName)
     {
         foreach (Transform child in parent)
@@ -161,6 +168,7 @@ public static class SurvivalZeroStep13Builder
         return null;
     }
 
+    // Helper method to load avatar.
     private static Avatar LoadAvatar(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))
@@ -173,6 +181,7 @@ public static class SurvivalZeroStep13Builder
         return null;
     }
 
+    // Helper method to load first clip.
     private static AnimationClip LoadFirstClip(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))

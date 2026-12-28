@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 1).
+// Sets up the base Level01 scene, ground, NavMesh, player, zombies, and pickups.
 using Unity.AI.Navigation;
 using Unity.Cinemachine;
 using UnityEditor;
@@ -11,6 +13,7 @@ public static class SurvivalZeroStep1Builder
     private const string ScenePath = "Assets/Scenes/Level01.unity";
     private const string ZombiePrefabPath = "Assets/Prefabs/Zombie.prefab";
 
+    // Runs the 'SurvivalZero/Build Step 1' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 1")]
     public static void BuildStep1()
     {
@@ -46,6 +49,7 @@ public static class SurvivalZeroStep1Builder
         Debug.Log("SurvivalZero Step 1 built and saved to " + ScenePath);
     }
 
+    // Helper method to create light.
     private static void CreateLight()
     {
         GameObject lightObj = new GameObject("Directional Light");
@@ -56,6 +60,7 @@ public static class SurvivalZeroStep1Builder
         lightObj.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
     }
 
+    // Helper method to create environment.
     private static GameObject CreateEnvironment(Material groundMat, Material wallMat, Material buildingMat, Material rampMat)
     {
         GameObject ground = CreateStaticBox("Ground", new Vector3(0f, -0.5f, 0f), new Vector3(60f, 1f, 60f), groundMat);
@@ -80,6 +85,7 @@ public static class SurvivalZeroStep1Builder
         return ground;
     }
 
+    // Helper method to create static box.
     private static GameObject CreateStaticBox(string name, Vector3 pos, Vector3 scale, Material mat, Transform parent = null)
     {
         GameObject box = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -100,6 +106,7 @@ public static class SurvivalZeroStep1Builder
         return box;
     }
 
+    // Helper method to create player.
     private static GameObject CreatePlayer(Material playerMat)
     {
         GameObject player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -125,6 +132,7 @@ public static class SurvivalZeroStep1Builder
         return player;
     }
 
+    // Helper method to create camera rig.
     private static void CreateCameraRig(Transform playerTransform)
     {
         GameObject mainCamObj = new GameObject("Main Camera");
@@ -151,6 +159,7 @@ public static class SurvivalZeroStep1Builder
         orbitCamObj.AddComponent<OrbitCameraInput>();
     }
 
+    // Helper method to create zombie prefab.
     private static GameObject CreateZombiePrefab(Material zombieMat)
     {
         GameObject zombie = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -171,6 +180,7 @@ public static class SurvivalZeroStep1Builder
         return prefab;
     }
 
+    // Helper method to create spawn manager.
     private static void CreateSpawnManager(GameObject zombiePrefab)
     {
         GameObject spawnerObj = new GameObject("SpawnManager");
@@ -181,6 +191,7 @@ public static class SurvivalZeroStep1Builder
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
+    // Helper method to create or load material.
     private static Material CreateOrLoadMaterial(string name, Color color)
     {
         string path = $"Assets/Materials/{name}.mat";
@@ -204,6 +215,7 @@ public static class SurvivalZeroStep1Builder
         return mat;
     }
 
+    // Helper method to ensure folder.
     private static void EnsureFolder(string parent, string folderName)
     {
         string fullPath = $"{parent}/{folderName}";

@@ -1,3 +1,5 @@
+// Highlights main menu buttons with inverted colors and an accent tab on hover or select.
+// Used on UI buttons in MainMenu.
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -17,6 +19,7 @@ public class MenuButtonHighlight : MonoBehaviour, IPointerEnterHandler, IPointer
 
     private bool isHoveredOrSelected;
 
+    // Finds the button background image and label text if not assigned.
     private void Awake()
     {
         if (backgroundImage == null)
@@ -30,31 +33,37 @@ public class MenuButtonHighlight : MonoBehaviour, IPointerEnterHandler, IPointer
         }
     }
 
+    // Applies the initial highlight state when the button becomes active.
     private void OnEnable()
     {
         SetHighlighted(startSelected);
     }
 
+    // Highlights the button when the mouse pointer enters it.
     public void OnPointerEnter(PointerEventData eventData)
     {
         SetHighlighted(true);
     }
 
+    // Removes highlight when the mouse pointer leaves the button.
     public void OnPointerExit(PointerEventData eventData)
     {
         SetHighlighted(false);
     }
 
+    // Highlights the button when selected by keyboard or controller navigation.
     public void OnSelect(BaseEventData eventData)
     {
         SetHighlighted(true);
     }
 
+    // Removes highlight when the button loses selection.
     public void OnDeselect(BaseEventData eventData)
     {
         SetHighlighted(false);
     }
 
+    // Updates the background color, text color, and accent tab visibility.
     public void SetHighlighted(bool highlighted)
     {
         isHoveredOrSelected = highlighted;

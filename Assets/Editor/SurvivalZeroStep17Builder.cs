@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 17).
+// Smooths camera follow, adds the top-right gear button, and updates PauseMenu.
 using System.IO;
 using Unity.Cinemachine;
 using Unity.Cinemachine.TargetTracking;
@@ -18,6 +20,7 @@ public static class SurvivalZeroStep17Builder
     private static readonly Color CardBg = new Color(0.04f, 0.06f, 0.07f, 0.88f);
     private static readonly Color AccentAmber = new Color(0.96f, 0.65f, 0.12f, 1f);
 
+    // Runs the 'SurvivalZero/Build Step 17' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 17")]
     public static void BuildStep17()
     {
@@ -43,6 +46,7 @@ public static class SurvivalZeroStep17Builder
         Debug.Log("SurvivalZero Step 17 complete: Camera follow smoothed (no auto-rotate), top-right gear Settings button added, and PauseMenu updated with Restart Level.");
     }
 
+    // Helper method to update pause menu scene.
     private static void UpdatePauseMenuScene()
     {
         Scene pauseScene = EditorSceneManager.OpenScene(PauseMenuPath, OpenSceneMode.Single);
@@ -100,6 +104,7 @@ public static class SurvivalZeroStep17Builder
         EditorSceneManager.SaveScene(pauseScene, PauseMenuPath);
     }
 
+    // Helper method to update level01 scene.
     private static void UpdateLevel01Scene(Sprite gearSprite)
     {
         Scene scene = EditorSceneManager.OpenScene(Level01Path, OpenSceneMode.Single);
@@ -215,6 +220,7 @@ public static class SurvivalZeroStep17Builder
         EditorSceneManager.SaveScene(scene, Level01Path);
     }
 
+    // Helper method to ensure gear icon sprite.
     private static Sprite EnsureGearIconSprite()
     {
         if (!AssetDatabase.IsValidFolder("Assets/UI"))
@@ -269,6 +275,7 @@ public static class SurvivalZeroStep17Builder
         return AssetDatabase.LoadAssetAtPath<Sprite>(GearIconPath);
     }
 
+    // Helper method to create centered text.
     private static void CreateCenteredText(string name, Transform parent, Font font, string content, Vector2 anchoredPos, int fontSize)
     {
         GameObject obj = new GameObject(name);
@@ -289,6 +296,7 @@ public static class SurvivalZeroStep17Builder
         text.color = Color.white;
     }
 
+    // Helper method to create menu button.
     private static void CreateMenuButton(
         string name,
         Transform parent,
@@ -333,6 +341,7 @@ public static class SurvivalZeroStep17Builder
         text.color = Color.white;
     }
 
+    // Helper method to destroy child if exists.
     private static void DestroyChildIfExists(Transform parent, string name)
     {
         Transform existing = parent.Find(name);
@@ -342,6 +351,7 @@ public static class SurvivalZeroStep17Builder
         }
     }
 
+    // Helper method to get builtin font.
     private static Font GetBuiltinFont()
     {
         Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");

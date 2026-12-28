@@ -1,3 +1,5 @@
+// Stores difficulty settings for all 5 levels and saves unlocked level progress.
+// Used by MainMenuController, SpawnManager, LevelLayoutManager, LevelTheme, and GameManager.
 using UnityEngine;
 
 public struct LevelConfig
@@ -8,6 +10,7 @@ public struct LevelConfig
     public float zombieSpeed;
     public int zombieDamage;
 
+    // Creates one level's zombie count, spawn delay, speed, and damage settings.
     public LevelConfig(int levelNumber, int maxZombies, float spawnInterval, float zombieSpeed, int zombieDamage)
     {
         this.levelNumber = levelNumber;
@@ -34,17 +37,20 @@ public static class LevelData
         new LevelConfig(5, 12, 2.0f, 3.7f, 16)
     };
 
+    // Returns the configuration for the requested level number (1 to 5).
     public static LevelConfig Get(int level)
     {
         int index = Mathf.Clamp(level, 1, MaxLevel) - 1;
         return Configs[index];
     }
 
+    // Reads the highest unlocked level saved in PlayerPrefs.
     public static int GetUnlockedLevel()
     {
         return Mathf.Clamp(PlayerPrefs.GetInt(UnlockedKey, 1), 1, MaxLevel);
     }
 
+    // Unlocks the next level in PlayerPrefs when the current level is beaten.
     public static void UnlockNextLevel()
     {
         int unlocked = GetUnlockedLevel();
@@ -55,6 +61,7 @@ public static class LevelData
         }
     }
 
+    // Resets saved progress back to Level 1.
     public static void ResetProgress()
     {
         PlayerPrefs.SetInt(UnlockedKey, 1);

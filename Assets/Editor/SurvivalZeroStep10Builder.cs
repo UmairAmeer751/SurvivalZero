@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 10).
+// Builds the top-right HUD with health bar, coins, and score text.
 using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -9,6 +11,7 @@ public static class SurvivalZeroStep10Builder
 {
     private const string Level01Path = "Assets/Scenes/Level01.unity";
 
+    // Runs the 'SurvivalZero/Build Step 10' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 10")]
     public static void BuildStep10()
     {
@@ -110,6 +113,7 @@ public static class SurvivalZeroStep10Builder
         Debug.Log("SurvivalZero Step 10 complete: Top-right HUD with Health Bar, Coins, and Score saved.");
     }
 
+    // Helper method to create right aligned text.
     private static Text CreateRightAlignedText(string name, Transform parent, Font font, string content, Vector2 anchoredPos, int fontSize)
     {
         GameObject obj = new GameObject(name);
@@ -130,6 +134,7 @@ public static class SurvivalZeroStep10Builder
         return txt;
     }
 
+    // Helper method to destroy child if exists.
     private static void DestroyChildIfExists(Transform parent, string childName)
     {
         Transform child = parent.Find(childName);

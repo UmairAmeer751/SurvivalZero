@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 21).
+// Sets up crouch animations and the mobile CROUCH button in Level01.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -14,6 +16,7 @@ public static class SurvivalZeroStep21Builder
     private const string CrouchIdleFbx = "Assets/models/Player/crouch idle.fbx";
     private const string CrouchWalkFbx = "Assets/models/Player/standing walk forward.fbx";
 
+    // Runs the 'SurvivalZero/Build Step 21' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 21")]
     public static void BuildStep21()
     {
@@ -32,6 +35,7 @@ public static class SurvivalZeroStep21Builder
         Debug.Log("SurvivalZero Step 21 complete: Level 1-5 coin/heart placements verified, Crouch (C key + CROUCH button) and animations configured.");
     }
 
+    // Helper method to setup crouch animator.
     private static void SetupCrouchAnimator()
     {
         Avatar playerAvatar = ResolvePlayerAvatar();
@@ -102,6 +106,7 @@ public static class SurvivalZeroStep21Builder
         EditorUtility.SetDirty(controller);
     }
 
+    // Helper method to setup mobile crouch button.
     private static void SetupMobileCrouchButton()
     {
         Scene scene = EditorSceneManager.OpenScene(Level01Path, OpenSceneMode.Single);
@@ -180,6 +185,7 @@ public static class SurvivalZeroStep21Builder
         EditorSceneManager.SaveScene(scene, Level01Path);
     }
 
+    // Helper method to create circle sprite.
     private static Sprite CreateCircleSprite()
     {
         if (!AssetDatabase.IsValidFolder("Assets/UI"))
@@ -219,6 +225,7 @@ public static class SurvivalZeroStep21Builder
         return AssetDatabase.LoadAssetAtPath<Sprite>(circlePath);
     }
 
+    // Helper method to resolve player avatar.
     private static Avatar ResolvePlayerAvatar()
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(DefaultPlayerFbx))
@@ -228,6 +235,7 @@ public static class SurvivalZeroStep21Builder
         return null;
     }
 
+    // Helper method to configure in place loop clip.
     private static void ConfigureInPlaceLoopClip(string fbxPath, Avatar avatar)
     {
         ModelImporter importer = AssetImporter.GetAtPath(fbxPath) as ModelImporter;
@@ -256,6 +264,7 @@ public static class SurvivalZeroStep21Builder
         importer.SaveAndReimport();
     }
 
+    // Helper method to load first clip.
     private static AnimationClip LoadFirstClip(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))
@@ -268,6 +277,7 @@ public static class SurvivalZeroStep21Builder
         return null;
     }
 
+    // Helper method to ensure bool parameter.
     private static void EnsureBoolParameter(AnimatorController controller, string paramName)
     {
         foreach (AnimatorControllerParameter p in controller.parameters)
@@ -277,6 +287,7 @@ public static class SurvivalZeroStep21Builder
         controller.AddParameter(paramName, AnimatorControllerParameterType.Bool);
     }
 
+    // Helper method to find state.
     private static AnimatorState FindState(AnimatorStateMachine sm, string name)
     {
         foreach (ChildAnimatorState child in sm.states)

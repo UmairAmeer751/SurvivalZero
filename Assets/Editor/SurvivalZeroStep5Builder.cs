@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 5).
+// Sets up player visuals and initial animator controller.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -13,6 +15,7 @@ public static class SurvivalZeroStep5Builder
     private const string RunClipPath = AnimFolder + "/Run.anim";
     private const string ControllerPath = AnimFolder + "/PlayerAnimator.controller";
 
+    // Runs the 'SurvivalZero/Build Step 5' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 5")]
     public static void BuildStep5()
     {
@@ -38,6 +41,7 @@ public static class SurvivalZeroStep5Builder
         Debug.Log("SurvivalZero Step 5 player visuals and animation built.");
     }
 
+    // Helper method to setup player visual and animator.
     private static void SetupPlayerVisualAndAnimator(AnimatorController animController)
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -83,6 +87,7 @@ public static class SurvivalZeroStep5Builder
         animator.runtimeAnimatorController = animController;
     }
 
+    // Helper method to create limb.
     private static void CreateLimb(string name, Transform parent, Vector3 localPos, Vector3 localScale, Material mat)
     {
         GameObject limb = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -103,6 +108,7 @@ public static class SurvivalZeroStep5Builder
         }
     }
 
+    // Helper method to create idle clip.
     private static AnimationClip CreateIdleClip()
     {
         AnimationClip clip = new AnimationClip();
@@ -120,6 +126,7 @@ public static class SurvivalZeroStep5Builder
         return AssetDatabase.LoadAssetAtPath<AnimationClip>(IdleClipPath);
     }
 
+    // Helper method to create run clip.
     private static AnimationClip CreateRunClip()
     {
         AnimationClip clip = new AnimationClip();
@@ -150,6 +157,7 @@ public static class SurvivalZeroStep5Builder
         return AssetDatabase.LoadAssetAtPath<AnimationClip>(RunClipPath);
     }
 
+    // Helper method to create animator controller.
     private static AnimatorController CreateAnimatorController(AnimationClip idleClip, AnimationClip runClip)
     {
         if (File.Exists(ControllerPath))
@@ -184,6 +192,7 @@ public static class SurvivalZeroStep5Builder
         return controller;
     }
 
+    // Helper method to set looping.
     private static void SetLooping(AnimationClip clip)
     {
         AnimationClipSettings settings = AnimationUtility.GetAnimationClipSettings(clip);
@@ -191,6 +200,7 @@ public static class SurvivalZeroStep5Builder
         AnimationUtility.SetAnimationClipSettings(clip, settings);
     }
 
+    // Helper method to save clip asset.
     private static void SaveClipAsset(AnimationClip clip, string path)
     {
         if (File.Exists(path))
@@ -200,6 +210,7 @@ public static class SurvivalZeroStep5Builder
         AssetDatabase.CreateAsset(clip, path);
     }
 
+    // Helper method to ensure folder.
     private static void EnsureFolder(string parent, string folderName)
     {
         string fullPath = $"{parent}/{folderName}";

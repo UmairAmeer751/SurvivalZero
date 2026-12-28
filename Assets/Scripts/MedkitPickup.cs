@@ -1,3 +1,5 @@
+// Heals the player when picked up and schedules the heart to respawn later.
+// Used on the Medkit heart pickup object in Level01.
 using UnityEngine;
 
 public class MedkitPickup : MonoBehaviour
@@ -6,6 +8,7 @@ public class MedkitPickup : MonoBehaviour
 
     public bool IsAvailable { get; set; } = true;
 
+    // Heals the player, plays pickup SFX, and asks HeartRespawner to respawn this heart.
     private void OnTriggerEnter(Collider other)
     {
         if (!IsAvailable || !other.CompareTag("Player"))

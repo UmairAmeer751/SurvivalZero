@@ -1,3 +1,5 @@
+// Collects all PC (keyboard/mouse) and mobile (joystick/buttons/swipe) input in one place.
+// Used on the Player object and read by PlayerController, PlayerAttack, and OrbitCameraInput.
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -21,6 +23,7 @@ public class PlayerInput : MonoBehaviour
 
     private int activeLookFingerId = -1;
 
+    // Disables fake mouse events from touches and finds mobile UI controls.
     private void Awake()
     {
         Input.simulateMouseWithTouches = false;
@@ -50,6 +53,7 @@ public class PlayerInput : MonoBehaviour
         }
     }
 
+    // Reads movement, action buttons, mouse attacks, and camera look each frame.
     private void Update()
     {
         if (Time.timeScale == 0f)
@@ -102,6 +106,7 @@ public class PlayerInput : MonoBehaviour
         }
     }
 
+    // Tracks one right-half screen finger swipe for multi-touch camera rotation.
     private Vector2 UpdateTouchLook()
     {
         if (Input.touchCount == 0)

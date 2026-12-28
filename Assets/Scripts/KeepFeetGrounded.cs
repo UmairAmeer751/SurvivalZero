@@ -1,3 +1,5 @@
+// Keeps character and zombie feet touching the ground after animations run.
+// Used on the Player, Zombie prefab, and MainMenu diorama zombies.
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -17,6 +19,7 @@ public class KeepFeetGrounded : MonoBehaviour
     private float lastLocalY;
     private bool hasOffset;
 
+    // Caches movement components and finds the Animator and foot bones.
     private void Awake()
     {
         characterController = GetComponent<CharacterController>();
@@ -24,6 +27,7 @@ public class KeepFeetGrounded : MonoBehaviour
         ResolveBones();
     }
 
+    // Finds the visual model transform and the left and right foot bones.
     private void ResolveBones()
     {
         animator = GetComponentInChildren<Animator>();
@@ -48,6 +52,7 @@ public class KeepFeetGrounded : MonoBehaviour
         }
     }
 
+    // Shifts the visual model vertically after animation so the lowest foot stays grounded.
     private void LateUpdate()
     {
         if (Time.timeScale == 0f)

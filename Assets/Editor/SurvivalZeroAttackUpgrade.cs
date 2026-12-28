@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Upgrade Player Attack Combo).
+// Sets up the 3-hit axe combo animations and builds the PlayerAxe model.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -18,6 +20,7 @@ public static class SurvivalZeroAttackUpgrade
     private const string AxeBladeMatPath = "Assets/Materials/Mat_AxeBlade.mat";
     private const string MatFolder = "Assets/Materials/Environment";
 
+    // Runs the 'SurvivalZero/Upgrade Player Attack Combo' Editor menu action.
     [MenuItem("SurvivalZero/Upgrade Player Attack Combo")]
     public static void UpgradeAttackCombo()
     {
@@ -88,6 +91,7 @@ public static class SurvivalZeroAttackUpgrade
         Debug.Log("SurvivalZero: Full-body 3-hit axe combat & realistic PlayerAxe configured.");
     }
 
+    // Helper method to rebuild realistic player axe.
     private static void RebuildRealisticPlayerAxe()
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player") ?? GameObject.Find("Player");
@@ -146,6 +150,7 @@ public static class SurvivalZeroAttackUpgrade
             new Vector3(0f, 0.56f, -0.055f), Vector3.zero, new Vector3(0.045f, 0.085f, 0.045f), steelDarkMat);
     }
 
+    // Helper method to create part.
     private static void CreatePart(string name, PrimitiveType type, Transform parent, Vector3 localPos, Vector3 localEuler, Vector3 localScale, Material mat)
     {
         GameObject go = GameObject.CreatePrimitive(type);
@@ -161,6 +166,7 @@ public static class SurvivalZeroAttackUpgrade
         }
     }
 
+    // Helper method to create or load mat.
     private static Material CreateOrLoadMat(string path, Color color, float metallic, float smoothness)
     {
         Material mat = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -185,6 +191,7 @@ public static class SurvivalZeroAttackUpgrade
         return mat;
     }
 
+    // Helper method to clear attack any state transitions.
     private static void ClearAttackAnyStateTransitions(AnimatorStateMachine sm)
     {
         for (int i = sm.anyStateTransitions.Length - 1; i >= 0; i--)
@@ -197,6 +204,7 @@ public static class SurvivalZeroAttackUpgrade
         }
     }
 
+    // Helper method to setup combo attack state.
     private static void SetupComboAttackState(
         AnimatorStateMachine sm,
         AnimatorState returnState,
@@ -229,6 +237,7 @@ public static class SurvivalZeroAttackUpgrade
         toReturn.duration = 0.12f;
     }
 
+    // Helper method to resolve player avatar.
     private static Avatar ResolvePlayerAvatar()
     {
         string[] guids = AssetDatabase.FindAssets("t:Model", new[] { "Assets/models/Player" });
@@ -254,6 +263,7 @@ public static class SurvivalZeroAttackUpgrade
         return LoadAvatar(DefaultPlayerFbx);
     }
 
+    // Helper method to configure attack clip.
     private static void ConfigureAttackClip(string fbxPath, Avatar sourceAvatar)
     {
         if (!File.Exists(fbxPath))
@@ -290,6 +300,7 @@ public static class SurvivalZeroAttackUpgrade
         importer.SaveAndReimport();
     }
 
+    // Helper method to load avatar.
     private static Avatar LoadAvatar(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))
@@ -302,6 +313,7 @@ public static class SurvivalZeroAttackUpgrade
         return null;
     }
 
+    // Helper method to load first clip.
     private static AnimationClip LoadFirstClip(string fbxPath)
     {
         if (!File.Exists(fbxPath))
@@ -319,6 +331,7 @@ public static class SurvivalZeroAttackUpgrade
         return null;
     }
 
+    // Helper method to find layer index.
     private static int FindLayerIndex(AnimatorController controller, string layerName)
     {
         for (int i = 0; i < controller.layers.Length; i++)
@@ -331,6 +344,7 @@ public static class SurvivalZeroAttackUpgrade
         return -1;
     }
 
+    // Helper method to find state.
     private static AnimatorState FindState(AnimatorStateMachine sm, string stateName)
     {
         foreach (ChildAnimatorState child in sm.states)
@@ -343,12 +357,14 @@ public static class SurvivalZeroAttackUpgrade
         return null;
     }
 
+    // Helper method to find or create state.
     private static AnimatorState FindOrCreateState(AnimatorStateMachine sm, string stateName, Vector3 pos)
     {
         AnimatorState state = FindState(sm, stateName);
         return state ?? sm.AddState(stateName, pos);
     }
 
+    // Helper method to ensure parameter.
     private static void EnsureParameter(AnimatorController controller, string name, AnimatorControllerParameterType type)
     {
         foreach (AnimatorControllerParameter p in controller.parameters)

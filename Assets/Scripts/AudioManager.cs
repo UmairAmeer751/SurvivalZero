@@ -1,3 +1,5 @@
+// Plays background music and 2D sound effects (pickup, hurt) across scenes.
+// Used as a persistent Singleton on the AudioManager object.
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
@@ -13,6 +15,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip pickupClip;
     [SerializeField] private AudioClip hurtClip;
 
+    // Keeps one AudioManager across scenes and starts looping background music.
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -42,6 +45,7 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    // Plays a given sound effect once on the SFX audio source.
     public void PlaySFX(AudioClip clip)
     {
         if (clip != null && sfxSource != null)
@@ -50,11 +54,13 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    // Plays the pickup sound effect for coins and hearts.
     public void PlayPickup()
     {
         PlaySFX(pickupClip);
     }
 
+    // Plays the hurt sound effect when the player takes damage.
     public void PlayHurt()
     {
         PlaySFX(hurtClip);

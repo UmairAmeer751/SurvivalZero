@@ -1,3 +1,5 @@
+// Manages score, collected coins, HUD updates, and Win/Game Over screens.
+// Used as a Singleton in Level01.
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -26,6 +28,7 @@ public class GameManager : MonoBehaviour
     public int SuppliesCollected { get; private set; }
     public bool IsGameOver { get; private set; }
 
+    // Sets up the single GameManager instance and resets time scale to normal.
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -38,16 +41,19 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
     }
 
+    // Subscribes to the player death event.
     private void OnEnable()
     {
         PlayerHealth.OnPlayerDied += HandlePlayerDied;
     }
 
+    // Unsubscribes from the player death event.
     private void OnDisable()
     {
         PlayerHealth.OnPlayerDied -= HandlePlayerDied;
     }
 
+    // Finds the player health, hides the end panel, and refreshes HUD text.
     private void Start()
     {
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
@@ -64,11 +70,13 @@ public class GameManager : MonoBehaviour
         UpdateUI();
     }
 
+    // Keeps the health bar and HUD values updated every frame.
     private void Update()
     {
         UpdateUI();
     }
 
+    // Adds one coin and bonus score when the player picks up a supply.
     public void AddSupply(int scoreBonus)
     {
         if (IsGameOver)
@@ -81,6 +89,7 @@ public class GameManager : MonoBehaviour
         UpdateUI();
     }
 
+    // Adds points to the player's score, such as for killing a zombie.
     public void AddScore(int amount)
     {
         if (IsGameOver || amount <= 0)
@@ -92,6 +101,7 @@ public class GameManager : MonoBehaviour
         UpdateUI();
     }
 
+    // Ends the level with a win if all required coins are collected.
     public void TryWin()
     {
         if (IsGameOver || SuppliesCollected < totalSupplies)
@@ -102,12 +112,14 @@ public class GameManager : MonoBehaviour
         EndGame(true);
     }
 
+    // Reloads the current level from the start.
     public void RestartGame()
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    // Advances to the next level number and reloads the scene.
     public void NextLevel()
     {
         if (LevelData.CurrentLevel < LevelData.MaxLevel)
@@ -118,12 +130,14 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    // Returns to the MainMenu scene.
     public void GoToLevelMenu()
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("MainMenu");
     }
 
+    // Starts the short delay before showing the Game Over panel on death.
     private void HandlePlayerDied()
     {
         if (IsGameOver)
@@ -135,12 +149,14 @@ public class GameManager : MonoBehaviour
         StartCoroutine(ShowDeathMenuAfterDelay());
     }
 
+    // Waits briefly so the player death animation plays before Game Over appears.
     private System.Collections.IEnumerator ShowDeathMenuAfterDelay()
     {
         yield return new WaitForSeconds(deathMenuDelay);
         EndGame(false);
     }
 
+    // Pauses the game, unlocks the next level if won, and shows the end panel.
     private void EndGame(bool won)
     {
         IsGameOver = true;
@@ -171,6 +187,7 @@ public class GameManager : MonoBehaviour
         UpdateUI();
     }
 
+    // Updates the health bar fill, health text, level, coins, and score UI.
     private void UpdateUI()
     {
         if (healthFillImage != null && playerHealth != null && playerHealth.MaxHealth > 0)

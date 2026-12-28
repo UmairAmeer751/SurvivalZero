@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 12).
+// Attaches the axe to the player's right hand and assigns the swing animation.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -13,6 +15,7 @@ public static class SurvivalZeroStep12Builder
     private const string PlayerControllerPath = "Assets/Animations/PlayerHumanoidAnimator.controller";
     private const string MatFolder = "Assets/Materials";
 
+    // Runs the 'SurvivalZero/Build Step 12' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 12")]
     public static void BuildStep12()
     {
@@ -38,6 +41,7 @@ public static class SurvivalZeroStep12Builder
         Debug.Log("SurvivalZero Step 12 complete: Axe attached to right hand and axe swing assigned.");
     }
 
+    // Helper method to ensure axe attack clip.
     private static void EnsureAxeAttackClip()
     {
         if (!File.Exists(PlayerCharacterPath) || !File.Exists(AttackFbxPath))
@@ -93,6 +97,7 @@ public static class SurvivalZeroStep12Builder
         }
     }
 
+    // Helper method to attach axe to player.
     private static void AttachAxeToPlayer(Material handleMat, Material bladeMat)
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -154,6 +159,7 @@ public static class SurvivalZeroStep12Builder
         blade.GetComponent<MeshRenderer>().sharedMaterial = bladeMat;
     }
 
+    // Helper method to find deep child.
     private static Transform FindDeepChild(Transform parent, string nameContains)
     {
         foreach (Transform child in parent)
@@ -171,6 +177,7 @@ public static class SurvivalZeroStep12Builder
         return null;
     }
 
+    // Helper method to load avatar.
     private static Avatar LoadAvatar(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))
@@ -183,6 +190,7 @@ public static class SurvivalZeroStep12Builder
         return null;
     }
 
+    // Helper method to load first clip.
     private static AnimationClip LoadFirstClip(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))
@@ -195,6 +203,7 @@ public static class SurvivalZeroStep12Builder
         return null;
     }
 
+    // Helper method to create or load material.
     private static Material CreateOrLoadMaterial(string name, Color color, float metallic, float smoothness)
     {
         string path = $"{MatFolder}/{name}.mat";
@@ -223,6 +232,7 @@ public static class SurvivalZeroStep12Builder
         return mat;
     }
 
+    // Helper method to ensure folder.
     private static void EnsureFolder(string parent, string folderName)
     {
         string fullPath = $"{parent}/{folderName}";

@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 25).
+// Configures Android landscape, safe area, Canvas scaling, Build Settings, and PhysicsColliders NavMesh.
 using System.Collections.Generic;
 using System.IO;
 using Unity.AI.Navigation;
@@ -26,6 +28,7 @@ public static class SurvivalZeroStep25Builder
         "MobileCrouchButton"
     };
 
+    // Runs the 'SurvivalZero/Build Step 25' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 25")]
     public static void BuildStep25()
     {
@@ -41,6 +44,7 @@ public static class SurvivalZeroStep25Builder
         Debug.Log("SurvivalZero Step 25 complete: Android landscape, safe area, Canvas scaling, Build Settings scenes, multi-touch PlayerInput, and PhysicsColliders NavMesh verified.");
     }
 
+    // Helper method to configure android orientation.
     private static void ConfigureAndroidOrientation()
     {
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
@@ -50,6 +54,7 @@ public static class SurvivalZeroStep25Builder
         PlayerSettings.allowedAutorotateToLandscapeRight = true;
     }
 
+    // Helper method to configure build scenes.
     private static void ConfigureBuildScenes()
     {
         string[] requiredPaths = { MainMenuPath, Level01Path, PauseMenuPath };
@@ -70,6 +75,7 @@ public static class SurvivalZeroStep25Builder
         EditorBuildSettings.scenes = buildScenes.ToArray();
     }
 
+    // Helper method to configure menu scene.
     private static void ConfigureMenuScene(string scenePath, bool isPauseMenu)
     {
         if (!File.Exists(scenePath))
@@ -102,6 +108,7 @@ public static class SurvivalZeroStep25Builder
         EditorSceneManager.SaveScene(scene, scenePath);
     }
 
+    // Helper method to configure level01 scene.
     private static void ConfigureLevel01Scene()
     {
         if (!File.Exists(Level01Path))
@@ -148,6 +155,7 @@ public static class SurvivalZeroStep25Builder
         EditorSceneManager.SaveScene(scene, Level01Path);
     }
 
+    // Helper method to configure canvas scaler.
     private static void ConfigureCanvasScaler(GameObject canvasObj)
     {
         CanvasScaler scaler = canvasObj.GetComponent<CanvasScaler>();
@@ -163,6 +171,7 @@ public static class SurvivalZeroStep25Builder
         EditorUtility.SetDirty(scaler);
     }
 
+    // Helper method to ensure safe area root.
     private static Transform EnsureSafeAreaRoot(Transform parent)
     {
         Transform existing = parent.Find("SafeAreaRoot");
@@ -189,6 +198,7 @@ public static class SurvivalZeroStep25Builder
         return safeObj.transform;
     }
 
+    // Helper method to move direct children to safe area.
     private static void MoveDirectChildrenToSafeArea(Transform parent, Transform safeRoot)
     {
         var toMove = new List<Transform>();
@@ -215,6 +225,7 @@ public static class SurvivalZeroStep25Builder
         }
     }
 
+    // Helper method to wire player input mobile controls.
     private static void WirePlayerInputMobileControls()
     {
         PlayerInput playerInput = Object.FindFirstObjectByType<PlayerInput>(FindObjectsInactive.Include);
@@ -254,6 +265,7 @@ public static class SurvivalZeroStep25Builder
         EditorUtility.SetDirty(playerInput);
     }
 
+    // Helper method to verify nav mesh physics colliders.
     private static void VerifyNavMeshPhysicsColliders()
     {
         NavMeshSurface surface = Object.FindFirstObjectByType<NavMeshSurface>(FindObjectsInactive.Include);

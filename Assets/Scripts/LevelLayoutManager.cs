@@ -1,3 +1,5 @@
+// Activates the current level's obstacle layout, places actors, and rebuilds the NavMesh.
+// Used in Level01 to run all 5 levels inside one scene.
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
@@ -89,6 +91,7 @@ public class LevelLayoutManager : MonoBehaviour
         }
     };
 
+    // Selects the active layout, repositions actors, and rebuilds the NavMesh from colliders.
     private void Awake()
     {
         activeLevel = Mathf.Clamp(LevelData.CurrentLevel, 1, 5);
@@ -116,6 +119,7 @@ public class LevelLayoutManager : MonoBehaviour
         }
     }
 
+    // Spawns extra tough or fast zombies for Levels 4 and 5.
     private void Start()
     {
         if (zombiePrefab == null)
@@ -140,6 +144,7 @@ public class LevelLayoutManager : MonoBehaviour
         }
     }
 
+    // Moves the Player, ExitGate, Heart, and 5 Coins to the current level's positions.
     private void RepositionSceneActors(int idx)
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -175,6 +180,7 @@ public class LevelLayoutManager : MonoBehaviour
         }
     }
 
+    // Spawns a custom-scaled zombie on the NavMesh with custom hits, speed, and damage.
     private void SpawnSpecialZombie(Vector3 desiredPos, float scale, int hits, float speed, int damage)
     {
         if (!NavMesh.SamplePosition(desiredPos, out NavMeshHit hit, 8f, NavMesh.AllAreas))

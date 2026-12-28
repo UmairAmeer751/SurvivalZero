@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Zombie Army Main Menu).
+// Creates the MainMenu scene diorama, lighting, and menu UI.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Events;
@@ -20,6 +22,7 @@ public static class SurvivalZeroMainMenuBuilder
     private static readonly Color AccentAmber = new Color(0.96f, 0.65f, 0.12f, 1f);
     private static readonly Color FogTeal = new Color(0.05f, 0.11f, 0.13f, 1f);
 
+    // Runs the 'SurvivalZero/Build Zombie Army Main Menu' Editor menu action.
     [MenuItem("SurvivalZero/Build Zombie Army Main Menu")]
     public static void BuildMainMenu()
     {
@@ -47,6 +50,7 @@ public static class SurvivalZeroMainMenuBuilder
         Debug.Log("SurvivalZero: Zombie Army 4 style MainMenu built successfully.");
     }
 
+    // Helper method to ensure event system.
     private static void EnsureEventSystem()
     {
         EventSystem es = Object.FindFirstObjectByType<EventSystem>();
@@ -58,6 +62,7 @@ public static class SurvivalZeroMainMenuBuilder
         }
     }
 
+    // Helper method to ensure main menu controller.
     private static MainMenuController EnsureMainMenuController()
     {
         GameObject controllerObj = GameObject.Find("MainMenuController");
@@ -75,6 +80,7 @@ public static class SurvivalZeroMainMenuBuilder
         return menu;
     }
 
+    // Helper method to setup main menu atmosphere and camera.
     private static void SetupMainMenuAtmosphereAndCamera()
     {
         Camera cam = Camera.main;
@@ -119,6 +125,7 @@ public static class SurvivalZeroMainMenuBuilder
         }
     }
 
+    // Helper method to build menu diorama.
     private static void BuildMenuDiorama()
     {
         GameObject existing = GameObject.Find(DioramaRootName);
@@ -164,6 +171,7 @@ public static class SurvivalZeroMainMenuBuilder
         SpawnMenuZombie(root.transform, "DistantZombie", new Vector3(0.35f, 0f, 11.2f), Quaternion.Euler(0f, -168f, 0f), 1f);
     }
 
+    // Helper method to create dead tree.
     private static void CreateDeadTree(Transform parent, Vector3 pos, float scale, float leanZ, Material barkMat)
     {
         GameObject tree = new GameObject("DeadTree");
@@ -185,6 +193,7 @@ public static class SurvivalZeroMainMenuBuilder
             new Vector3(0.3f, 6.2f, 0.5f), Quaternion.Euler(28f, 0f, -18f), new Vector3(0.13f, 1.3f, 0.13f), barkMat);
     }
 
+    // Helper method to build wrecked car with headlights.
     private static void BuildWreckedCarWithHeadlights(
         Transform parent,
         Vector3 pos,
@@ -243,6 +252,7 @@ public static class SurvivalZeroMainMenuBuilder
         }
     }
 
+    // Helper method to spawn menu zombie.
     private static void SpawnMenuZombie(Transform parent, string name, Vector3 pos, Quaternion rot, float scale)
     {
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(ZombiePrefabPath);
@@ -266,6 +276,7 @@ public static class SurvivalZeroMainMenuBuilder
         StripGameplayComponents(zombie);
     }
 
+    // Helper method to strip gameplay components.
     private static void StripGameplayComponents(GameObject obj)
     {
         RemoveIfPresent<ZombieController>(obj);
@@ -285,6 +296,7 @@ public static class SurvivalZeroMainMenuBuilder
         }
     }
 
+    // Helper method to build main menu ui.
     private static void BuildMainMenuUI(MainMenuController menu)
     {
         GameObject canvasObj = GameObject.Find("MainMenuCanvas");
@@ -379,6 +391,7 @@ public static class SurvivalZeroMainMenuBuilder
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
+    // Helper method to create title block.
     private static void CreateTitleBlock(Transform root, Font font)
     {
         Text line1 = CreateUiText("TitleLine1", root, font, "SURVIVAL",
@@ -406,6 +419,7 @@ public static class SurvivalZeroMainMenuBuilder
         slash.transform.localRotation = Quaternion.Euler(0f, 0f, -22f);
     }
 
+    // Helper method to create menu row.
     private static Button CreateMenuRow(
         string name,
         Transform root,
@@ -454,6 +468,7 @@ public static class SurvivalZeroMainMenuBuilder
         return btn;
     }
 
+    // Helper method to create top right status card.
     private static Text CreateTopRightStatusCard(Transform root, Font font)
     {
         GameObject card = CreatePanel("SurvivorStatusCard", root,
@@ -475,6 +490,7 @@ public static class SurvivalZeroMainMenuBuilder
             15, FontStyle.Bold, TextAnchor.MiddleRight, AccentAmber);
     }
 
+    // Helper method to create level select panel.
     private static GameObject CreateLevelSelectPanel(
         Transform root,
         Font font,
@@ -521,6 +537,7 @@ public static class SurvivalZeroMainMenuBuilder
         return panel;
     }
 
+    // Helper method to create controls panel.
     private static GameObject CreateControlsPanel(Transform root, Font font, MainMenuController menu)
     {
         GameObject panel = CreatePanel("ControlsPanel", root,
@@ -557,6 +574,7 @@ public static class SurvivalZeroMainMenuBuilder
         return panel;
     }
 
+    // Helper method to create sub panel button.
     private static Button CreateSubPanelButton(
         string name,
         Transform parent,
@@ -596,6 +614,7 @@ public static class SurvivalZeroMainMenuBuilder
         return btn;
     }
 
+    // Helper method to create panel.
     private static GameObject CreatePanel(
         string name,
         Transform parent,
@@ -623,6 +642,7 @@ public static class SurvivalZeroMainMenuBuilder
         return go;
     }
 
+    // Helper method to create ui text.
     private static Text CreateUiText(
         string name,
         Transform parent,
@@ -661,6 +681,7 @@ public static class SurvivalZeroMainMenuBuilder
         return text;
     }
 
+    // Helper method to create primitive prop.
     private static GameObject CreatePrimitiveProp(
         string name,
         PrimitiveType type,
@@ -691,6 +712,7 @@ public static class SurvivalZeroMainMenuBuilder
         return go;
     }
 
+    // Helper method to create point light.
     private static void CreatePointLight(string name, Transform parent, Vector3 pos, Color color, float intensity, float range)
     {
         GameObject go = new GameObject(name);
@@ -704,6 +726,7 @@ public static class SurvivalZeroMainMenuBuilder
         light.range = range;
     }
 
+    // Helper method to create or update skybox material.
     private static Material CreateOrUpdateSkyboxMaterial()
     {
         Shader skyShader = Shader.Find("Skybox/Procedural");
@@ -729,6 +752,7 @@ public static class SurvivalZeroMainMenuBuilder
         return mat;
     }
 
+    // Helper method to create or load urp mat.
     private static Material CreateOrLoadUrpMat(string path, Color color, float metallic, float smoothness)
     {
         Material mat = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -748,6 +772,7 @@ public static class SurvivalZeroMainMenuBuilder
         return mat;
     }
 
+    // Helper method to create or load emissive mat.
     private static Material CreateOrLoadEmissiveMat(string path, Color baseColor, Color emissionColor)
     {
         Material mat = CreateOrLoadUrpMat(path, baseColor, 0f, 0.8f);
@@ -757,6 +782,7 @@ public static class SurvivalZeroMainMenuBuilder
         return mat;
     }
 
+    // Helper method to get builtin font.
     private static Font GetBuiltinFont()
     {
         Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -767,6 +793,7 @@ public static class SurvivalZeroMainMenuBuilder
         return font;
     }
 
+    // Helper method to ensure folder path.
     private static void EnsureFolderPath(string folderPath)
     {
         string[] parts = folderPath.Split('/');

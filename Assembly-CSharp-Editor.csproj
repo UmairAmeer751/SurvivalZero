@@ -70,6 +70,7 @@
     <Compile Include="Assets\Editor\SurvivalZeroStep12Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep25Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep26Builder.cs" />
+    <Compile Include="Assets\Editor\SurvivalZeroPlayStartMainMenu.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroAttackUpgrade.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep16Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep5Builder.cs" />
@@ -82,6 +83,7 @@
     <Compile Include="Assets\Editor\SurvivalZeroStep13Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep6Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroSwapPlayerCharacter.cs" />
+    <Compile Include="Assets\Editor\SurvivalZeroStep27Builder.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep17Builder.cs" />
     <Compile Include="Assets\TutorialInfo\Editor\ReadmeEditor.cs" />
     <Compile Include="Assets\Editor\SurvivalZeroStep18Builder.cs" />
@@ -780,12 +782,12 @@
       <HintPath>Library\PackageCache\com.unity.collab-proxy@a8ed216c148f\Lib\Editor\log4netPlastic.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Mono.Cecil">
-      <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64\Runtime\Newtonsoft.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Mono.Cecil">
+      <HintPath>Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff\Mono.Cecil.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.Android.Types">
@@ -1508,12 +1510,12 @@
       <HintPath>Library\ScriptAssemblies\Unity.Mathematics.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime">
-      <HintPath>Library\ScriptAssemblies\Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Services.Core.Releases">
       <HintPath>Library\ScriptAssemblies\Unity.Services.Core.Releases.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime">
+      <HintPath>Library\ScriptAssemblies\Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.RenderPipelines.Universal.Shaders">

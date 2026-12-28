@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 4).
+// Sets up AudioManager, music/SFX clips, and ZombieAudio in the scenes.
 using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -10,6 +12,7 @@ public static class SurvivalZeroStep4Builder
     private const string Level01Path = "Assets/Scenes/Level01.unity";
     private const string ZombiePrefabPath = "Assets/Prefabs/Zombie.prefab";
 
+    // Runs the 'SurvivalZero/Build Step 4' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 4")]
     public static void BuildStep4()
     {
@@ -36,6 +39,7 @@ public static class SurvivalZeroStep4Builder
         Debug.Log("SurvivalZero Step 4 audio setup complete.");
     }
 
+    // Helper method to setup audio manager in scene.
     private static void SetupAudioManagerInScene(string scenePath, AudioClip musicClip, AudioClip pickupClip, AudioClip hurtClip)
     {
         Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
@@ -70,6 +74,7 @@ public static class SurvivalZeroStep4Builder
         EditorSceneManager.SaveScene(scene, scenePath);
     }
 
+    // Helper method to setup zombie audio on prefab.
     private static void SetupZombieAudioOnPrefab(AudioClip groanClip)
     {
         if (!File.Exists(ZombiePrefabPath))
@@ -102,6 +107,7 @@ public static class SurvivalZeroStep4Builder
         PrefabUtility.UnloadPrefabContents(root);
     }
 
+    // Helper method to find clip.
     private static AudioClip FindClip(string clipName)
     {
         string[] guids = AssetDatabase.FindAssets(clipName + " t:AudioClip", new[] { "Assets/Audio" });

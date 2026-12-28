@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 20).
+// Builds 5 distinct level layouts, runtime NavMesh rebuild, and L4/L5 hazards.
 using System.IO;
 using Unity.AI.Navigation;
 using UnityEditor;
@@ -11,6 +13,7 @@ public static class SurvivalZeroStep20Builder
     private const string ZombiePrefabPath = "Assets/Prefabs/Zombie.prefab";
     private const string MatFolder = "Assets/Materials/Step20";
 
+    // Runs the 'SurvivalZero/Build Step 20' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 20")]
     public static void BuildStep20()
     {
@@ -78,6 +81,7 @@ public static class SurvivalZeroStep20Builder
         Debug.Log("SurvivalZero Step 20 complete: 5 distinct level layouts, runtime NavMesh rebuild, L4 ice/tough zombies, and L5 fire hazards/runners configured.");
     }
 
+    // Helper method to disable legacy static buildings.
     private static void DisableLegacyStaticBuildings()
     {
         string[] legacyRoots = { "DestroyedBuildingsStep18", "EnvironmentUpgrade" };
@@ -290,6 +294,7 @@ public static class SurvivalZeroStep20Builder
         return group;
     }
 
+    // Helper method to create box.
     private static GameObject CreateBox(string name, Transform parent, Vector3 localPos, Quaternion localRot, Vector3 scale, Material mat, bool keepCollider)
     {
         GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -307,6 +312,7 @@ public static class SurvivalZeroStep20Builder
         return go;
     }
 
+    // Helper method to create cylinder.
     private static GameObject CreateCylinder(string name, Transform parent, Vector3 localPos, Quaternion localRot, Vector3 scale, Material mat, bool keepCollider)
     {
         GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -324,6 +330,7 @@ public static class SurvivalZeroStep20Builder
         return go;
     }
 
+    // Helper method to create urp mat.
     private static Material CreateUrpMat(string path, Color color, float metallic, float smoothness)
     {
         Material mat = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -346,6 +353,7 @@ public static class SurvivalZeroStep20Builder
         return mat;
     }
 
+    // Helper method to create emissive urp mat.
     private static Material CreateEmissiveUrpMat(string path, Color baseColor, Color emissionColor)
     {
         Material mat = CreateUrpMat(path, baseColor, 0f, 0.4f);
@@ -355,6 +363,7 @@ public static class SurvivalZeroStep20Builder
         return mat;
     }
 
+    // Helper method to destroy if exists.
     private static void DestroyIfExists(string name)
     {
         GameObject obj = GameObject.Find(name);
@@ -364,6 +373,7 @@ public static class SurvivalZeroStep20Builder
         }
     }
 
+    // Helper method to ensure folder.
     private static void EnsureFolder(string parent, string folderName)
     {
         string full = $"{parent}/{folderName}";

@@ -1,3 +1,5 @@
+// Plays 3D zombie groan sounds at random intervals.
+// Used on the Zombie prefab in Level01.
 using System.Collections;
 using UnityEngine;
 
@@ -10,6 +12,7 @@ public class ZombieAudio : MonoBehaviour
 
     private AudioSource audioSource;
 
+    // Configures the AudioSource for 3D spatial sound.
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
@@ -19,11 +22,13 @@ public class ZombieAudio : MonoBehaviour
         audioSource.maxDistance = 18f;
     }
 
+    // Starts the repeating groan coroutine.
     private void Start()
     {
         StartCoroutine(GroanRoutine());
     }
 
+    // Waits a random delay and plays the groan clip in a loop.
     private IEnumerator GroanRoutine()
     {
         while (true)

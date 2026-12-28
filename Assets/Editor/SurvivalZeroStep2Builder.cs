@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 2).
+// Sets up basic HUD, camera, and core gameplay references in Level01.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Events;
@@ -12,6 +14,7 @@ public static class SurvivalZeroStep2Builder
     private const string ScenePath = "Assets/Scenes/Level01.unity";
     private const string ZombiePrefabPath = "Assets/Prefabs/Zombie.prefab";
 
+    // Runs the 'SurvivalZero/Build Step 2' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 2")]
     public static void BuildStep2()
     {
@@ -52,6 +55,7 @@ public static class SurvivalZeroStep2Builder
         Debug.Log("SurvivalZero Step 2 added and saved to " + ScenePath);
     }
 
+    // Helper method to setup player health.
     private static void SetupPlayerHealth()
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -66,6 +70,7 @@ public static class SurvivalZeroStep2Builder
         }
     }
 
+    // Helper method to setup zombie attack on prefab.
     private static void SetupZombieAttackOnPrefab()
     {
         if (!File.Exists(ZombiePrefabPath))
@@ -82,6 +87,7 @@ public static class SurvivalZeroStep2Builder
         PrefabUtility.UnloadPrefabContents(root);
     }
 
+    // Helper method to create pickups.
     private static void CreatePickups(Material supplyMat, Material medkitMat)
     {
         GameObject root = new GameObject("Step2_Pickups");
@@ -126,6 +132,7 @@ public static class SurvivalZeroStep2Builder
         }
     }
 
+    // Helper method to create exit gate.
     private static void CreateExitGate(Material exitMat)
     {
         GameObject gate = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -137,6 +144,7 @@ public static class SurvivalZeroStep2Builder
         gate.AddComponent<ExitGate>();
     }
 
+    // Helper method to create hud.
     private static void CreateHUD(GameManager gm)
     {
         Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -194,6 +202,7 @@ public static class SurvivalZeroStep2Builder
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
+    // Helper method to create text.
     private static Text CreateText(string name, Transform parent, Font font, string content, Vector2 anchoredPos, TextAnchor alignment, int fontSize)
     {
         GameObject obj = new GameObject(name);
@@ -214,6 +223,7 @@ public static class SurvivalZeroStep2Builder
         return txt;
     }
 
+    // Helper method to create centered text.
     private static Text CreateCenteredText(string name, Transform parent, Font font, string content, Vector2 anchoredPos, int fontSize)
     {
         GameObject obj = new GameObject(name);
@@ -233,6 +243,7 @@ public static class SurvivalZeroStep2Builder
         return txt;
     }
 
+    // Helper method to create event system.
     private static void CreateEventSystem()
     {
         GameObject esObj = new GameObject("EventSystem");
@@ -240,6 +251,7 @@ public static class SurvivalZeroStep2Builder
         esObj.AddComponent<StandaloneInputModule>();
     }
 
+    // Helper method to create or load material.
     private static Material CreateOrLoadMaterial(string name, Color color)
     {
         if (!AssetDatabase.IsValidFolder("Assets/Materials"))
@@ -268,6 +280,7 @@ public static class SurvivalZeroStep2Builder
         return mat;
     }
 
+    // Helper method to destroy if exists.
     private static void DestroyIfExists(string objectName)
     {
         GameObject existing = GameObject.Find(objectName);

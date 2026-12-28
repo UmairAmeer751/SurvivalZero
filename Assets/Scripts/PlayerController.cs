@@ -1,3 +1,5 @@
+// Moves, jumps, sprints, and crouches the player using CharacterController and PlayerInput.
+// Used on the Player object in Level01.
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController), typeof(PlayerInput))]
@@ -32,6 +34,7 @@ public class PlayerController : MonoBehaviour
     private Vector3 standingCenter;
     private float standingBottomLocalY;
 
+    // Caches components, saves standing collider size, and aligns visual feet.
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -49,6 +52,7 @@ public class PlayerController : MonoBehaviour
         AlignVisualToBottom();
     }
 
+    // Caches the main camera transform for camera-relative movement.
     private void Start()
     {
         if (Camera.main != null)
@@ -57,12 +61,14 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // Updates crouch state and player movement every frame.
     private void Update()
     {
         HandleCrouchToggle();
         Move();
     }
 
+    // Toggles crouch when pressed, checking headroom before standing back up.
     private void HandleCrouchToggle()
     {
         if (!input.CrouchPressed)
@@ -82,6 +88,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // Updates the CharacterController height and keeps its bottom in the same place.
     private void ApplyControllerHeight(float targetHeight)
     {
         controller.height = targetHeight;
@@ -92,6 +99,7 @@ public class PlayerController : MonoBehaviour
         AlignVisualToBottom();
     }
 
+    // Keeps the visual character model aligned to the bottom of the collider.
     private void AlignVisualToBottom()
     {
         if (visualTransform != null)
@@ -103,6 +111,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // Checks if there is enough overhead space to stand up without hitting a collider.
     private bool CanStandUp()
     {
         float radius = Mathf.Max(0.1f, controller.radius * 0.9f);
@@ -119,6 +128,7 @@ public class PlayerController : MonoBehaviour
         return true;
     }
 
+    // Computes horizontal speed, rotation, jump, gravity, and animator parameters.
     private void Move()
     {
         Vector3 moveDir = GetCameraRelativeDirection(input.MoveInput);
@@ -157,6 +167,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // Converts 2D input into a flat horizontal direction relative to the camera.
     private Vector3 GetCameraRelativeDirection(Vector2 rawInput)
     {
         if (rawInput.sqrMagnitude < 0.001f)

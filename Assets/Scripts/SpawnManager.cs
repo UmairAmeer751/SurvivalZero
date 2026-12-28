@@ -1,3 +1,5 @@
+// Periodically spawns zombies on the NavMesh up to the current level's limit.
+// Used on the SpawnManager object in Level01.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -13,6 +15,7 @@ public class SpawnManager : MonoBehaviour
     private float timer;
     private LevelConfig currentConfig;
 
+    // Loads maxZombies and spawnInterval from LevelData for the current level.
     private void Start()
     {
         currentConfig = LevelData.Get(LevelData.CurrentLevel);
@@ -20,6 +23,7 @@ public class SpawnManager : MonoBehaviour
         spawnInterval = currentConfig.spawnInterval;
     }
 
+    // Counts living zombies and triggers a new spawn whenever the timer finishes.
     private void Update()
     {
         if (zombiePrefab == null)
@@ -43,6 +47,7 @@ public class SpawnManager : MonoBehaviour
         TrySpawnZombie();
     }
 
+    // Picks a random point on the NavMesh and spawns a zombie with level speed and damage.
     private void TrySpawnZombie()
     {
         Vector3 randomPos = new Vector3(

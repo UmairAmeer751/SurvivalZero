@@ -1,3 +1,5 @@
+// Tracks zombie hit points, awards kill score, disables AI on death, and destroys the body.
+// Used on the Zombie prefab in Level01.
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -12,18 +14,21 @@ public class ZombieHealth : MonoBehaviour
 
     public bool IsDead { get; private set; }
 
+    // Sets starting hit points and caches the Animator.
     private void Awake()
     {
         currentHits = maxHits;
         animator = GetComponentInChildren<Animator>();
     }
 
+    // Overrides max hit points (used for tougher zombies in Levels 4 and 5).
     public void SetMaxHits(int hits)
     {
         maxHits = Mathf.Max(1, hits);
         currentHits = maxHits;
     }
 
+    // Subtracts hits and handles zombie death, score reward, and delayed cleanup.
     public void TakeHit(int amount = 1)
     {
         if (IsDead || amount <= 0)

@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 14).
+// Sets up 5-level selection, progress saving, and HeartRespawner.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Events;
@@ -12,6 +14,7 @@ public static class SurvivalZeroStep14Builder
     private const string MainMenuPath = "Assets/Scenes/MainMenu.unity";
     private const string Level01Path = "Assets/Scenes/Level01.unity";
 
+    // Runs the 'SurvivalZero/Build Step 14' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 14")]
     public static void BuildStep14()
     {
@@ -31,6 +34,7 @@ public static class SurvivalZeroStep14Builder
         Debug.Log("SurvivalZero Step 14 complete: 5 levels, progress unlock, heart respawner, and menus configured.");
     }
 
+    // Helper method to update main menu scene.
     private static void UpdateMainMenuScene()
     {
         Scene scene = EditorSceneManager.OpenScene(MainMenuPath, OpenSceneMode.Single);
@@ -103,6 +107,7 @@ public static class SurvivalZeroStep14Builder
         EditorSceneManager.SaveScene(scene, MainMenuPath);
     }
 
+    // Helper method to update level01 scene.
     private static void UpdateLevel01Scene()
     {
         Scene scene = EditorSceneManager.OpenScene(Level01Path, OpenSceneMode.Single);
@@ -192,6 +197,7 @@ public static class SurvivalZeroStep14Builder
         EditorSceneManager.SaveScene(scene, Level01Path);
     }
 
+    // Helper method to reposition child.
     private static void RepositionChild(Transform parent, string childName, Vector2 anchoredPos)
     {
         Transform child = parent.Find(childName);
@@ -201,6 +207,7 @@ public static class SurvivalZeroStep14Builder
         }
     }
 
+    // Helper method to create top right text.
     private static Text CreateTopRightText(string name, Transform parent, Font font, string content, Vector2 anchoredPos, int fontSize)
     {
         GameObject obj = new GameObject(name);
@@ -221,6 +228,7 @@ public static class SurvivalZeroStep14Builder
         return txt;
     }
 
+    // Helper method to create text.
     private static Text CreateText(string name, Transform parent, Font font, string content, Vector2 anchoredPos, Vector2 size, int fontSize)
     {
         GameObject obj = new GameObject(name);
@@ -240,6 +248,7 @@ public static class SurvivalZeroStep14Builder
         return txt;
     }
 
+    // Helper method to create button.
     private static Button CreateButton(string name, Transform parent, Font font, string labelText, Vector2 anchoredPos, Vector2 size, int fontSize, Color bgColor, out Text label)
     {
         GameObject btnObj = new GameObject(name);
@@ -258,6 +267,7 @@ public static class SurvivalZeroStep14Builder
         return btn;
     }
 
+    // Helper method to get builtin font.
     private static Font GetBuiltinFont()
     {
         Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");

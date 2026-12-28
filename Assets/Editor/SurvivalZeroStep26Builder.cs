@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 26).
+// Removes old/duplicate MainMenu dioramas and grounds kept zombies for Play mode.
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
@@ -10,6 +12,7 @@ public static class SurvivalZeroStep26Builder
     private const string MainMenuPath = "Assets/Scenes/MainMenu.unity";
     private const float MenuRoadTopY = 0.03f;
 
+    // Runs the 'SurvivalZero/Build Step 26' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 26")]
     public static void BuildStep26()
     {
@@ -38,6 +41,7 @@ public static class SurvivalZeroStep26Builder
         Debug.Log($"SurvivalZero Step 26 complete: Removed {removedDioramas} old diorama(s) and {removedStrayZombies} stray/duplicate zombie(s); grounded {groundedCount} MainMenu zombie(s) for Editor and Play.");
     }
 
+    // Helper method to destroy all by exact name.
     private static int DestroyAllByExactName(string targetName)
     {
         int count = 0;
@@ -52,6 +56,7 @@ public static class SurvivalZeroStep26Builder
         return count;
     }
 
+    // Helper method to remove stray or duplicate zombies.
     private static int RemoveStrayOrDuplicateZombies(Transform activeRoot)
     {
         var allRoots = new List<GameObject>();
@@ -97,6 +102,7 @@ public static class SurvivalZeroStep26Builder
         return removed;
     }
 
+    // Helper method to ground kept menu zombies.
     private static int GroundKeptMenuZombies(Transform activeRoot)
     {
         if (activeRoot == null)

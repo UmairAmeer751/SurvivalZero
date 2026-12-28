@@ -1,3 +1,5 @@
+// Handles an on-screen mobile action button (Jump, Attack, or Crouch) with multi-touch.
+// Used on HUDCanvas in Level01 and read by PlayerInput.
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -21,6 +23,7 @@ public class MobileActionButton : MonoBehaviour, IPointerDownHandler, IPointerUp
 
     public ActionType Action => actionType;
 
+    // Caches the button image and shows the button only on mobile or test mode.
     private void Awake()
     {
         if (buttonImage == null)
@@ -37,6 +40,7 @@ public class MobileActionButton : MonoBehaviour, IPointerDownHandler, IPointerUp
         gameObject.SetActive(shouldEnable);
     }
 
+    // Resets pointer tracking and button visuals when disabled.
     private void OnDisable()
     {
         activePointerId = -1;
@@ -48,6 +52,7 @@ public class MobileActionButton : MonoBehaviour, IPointerDownHandler, IPointerUp
         }
     }
 
+    // Records a press for this finger and shrinks the button slightly for feedback.
     public void OnPointerDown(PointerEventData eventData)
     {
         if (activePointerId != -1 && eventData.pointerId != activePointerId)
@@ -64,6 +69,7 @@ public class MobileActionButton : MonoBehaviour, IPointerDownHandler, IPointerUp
         }
     }
 
+    // Restores button scale and color when the pressing finger lifts.
     public void OnPointerUp(PointerEventData eventData)
     {
         if (eventData.pointerId != activePointerId)
@@ -79,6 +85,7 @@ public class MobileActionButton : MonoBehaviour, IPointerDownHandler, IPointerUp
         }
     }
 
+    // Returns true once when the button was pressed this frame, then clears the flag.
     public bool ConsumePressed()
     {
         if (!pressedThisFrame)

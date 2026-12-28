@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Upgrade Environment (Realistic & Improvised)).
+// Upgrades Level01 buildings, cars, trees, roads, and materials.
 using System.IO;
 using Unity.AI.Navigation;
 using UnityEditor;
@@ -12,6 +14,7 @@ public static class SurvivalZeroEnvironmentUpgrade
     private const string MatFolder = "Assets/Materials/Environment";
     private const string UpgradeRootName = "EnvironmentUpgrades";
 
+    // Runs the 'SurvivalZero/Upgrade Environment (Realistic & Improvised)' Editor menu action.
     [MenuItem("SurvivalZero/Upgrade Environment (Realistic & Improvised)")]
     public static void UpgradeEnvironment()
     {
@@ -77,6 +80,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         Debug.Log("SurvivalZero: Environment upgraded with realistic & improvised trees, cars, and buildings.");
     }
 
+    // Helper method to update existing road and wall materials.
     private static void UpdateExistingRoadAndWallMaterials(Texture2D asphaltTex, Texture2D concreteTex)
     {
         Material roadMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Town/Mat_Road.mat");
@@ -101,6 +105,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         }
     }
 
+    // Helper method to upgrade all buildings.
     private static void UpgradeAllBuildings(
         Transform upgradeRoot,
         Material concreteMat,
@@ -164,6 +169,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         }
     }
 
+    // Helper method to build detailed improvised building.
     private static void BuildDetailedImprovisedBuilding(
         string name,
         Transform parent,
@@ -241,6 +247,7 @@ public static class SurvivalZeroEnvironmentUpgrade
             Quaternion.Euler(frontDir.z > 0 ? -14f : 14f, 0f, 0f), corrugatedMat, true);
     }
 
+    // Helper method to add improvised rooftop and trim.
     private static void AddImprovisedRooftopAndTrim(
         string name,
         Transform parent,
@@ -265,6 +272,7 @@ public static class SurvivalZeroEnvironmentUpgrade
             new Vector3(0.08f, 1.8f, size.z * 0.45f), Quaternion.identity, corrugatedMat, false);
     }
 
+    // Helper method to upgrade all cars.
     private static void UpgradeAllCars(
         Material corrugatedMat,
         Material rustSteelMat,
@@ -363,6 +371,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         }
     }
 
+    // Helper method to upgrade all trees.
     private static void UpgradeAllTrees(Material barkMat, Material foliageMat)
     {
         for (int i = 1; i <= 8; i++)
@@ -409,6 +418,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         }
     }
 
+    // Helper method to create box.
     private static GameObject CreateBox(string name, Transform parent, Vector3 worldPos, Vector3 scale, Quaternion rot, Material mat, bool keepCollider)
     {
         GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -426,6 +436,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         return go;
     }
 
+    // Helper method to create local box.
     private static GameObject CreateLocalBox(string name, Transform parent, Vector3 localPos, Vector3 localEuler, Vector3 localScale, Material mat, bool keepCollider)
     {
         GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -443,6 +454,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         return go;
     }
 
+    // Helper method to create local cylinder.
     private static GameObject CreateLocalCylinder(string name, Transform parent, Vector3 localPos, Vector3 localEuler, Vector3 localScale, Material mat, bool keepCollider)
     {
         GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -460,6 +472,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         return go;
     }
 
+    // Helper method to create local sphere.
     private static GameObject CreateLocalSphere(string name, Transform parent, Vector3 localPos, Vector3 localScale, Material mat)
     {
         GameObject go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
@@ -473,6 +486,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         return go;
     }
 
+    // Helper method to create noise texture.
     private static Texture2D CreateNoiseTexture(string fileName, Color a, Color b, int size, float scale)
     {
         Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, true);
@@ -488,6 +502,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         return SaveTextureAsset(tex, $"{TexFolder}/{fileName}");
     }
 
+    // Helper method to create corrugated metal texture.
     private static Texture2D CreateCorrugatedMetalTexture(string fileName, Color metalColor, Color rustColor, int size)
     {
         Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, true);
@@ -508,6 +523,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         return SaveTextureAsset(tex, $"{TexFolder}/{fileName}");
     }
 
+    // Helper method to create wood plank texture.
     private static Texture2D CreateWoodPlankTexture(string fileName, Color lightWood, Color darkWood, int size)
     {
         Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, true);
@@ -524,6 +540,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         return SaveTextureAsset(tex, $"{TexFolder}/{fileName}");
     }
 
+    // Helper method to create bark texture.
     private static Texture2D CreateBarkTexture(string fileName, Color barkLight, Color barkDark, int size)
     {
         Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, true);
@@ -538,6 +555,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         return SaveTextureAsset(tex, $"{TexFolder}/{fileName}");
     }
 
+    // Helper method to save texture asset.
     private static Texture2D SaveTextureAsset(Texture2D tex, string assetPath)
     {
         tex.Apply();
@@ -547,6 +565,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         return AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath);
     }
 
+    // Helper method to create textured urp mat.
     private static Material CreateTexturedUrpMat(string path, Texture2D tex, Color tint, float metallic, float smoothness)
     {
         Material mat = CreateUrpColorMat(path, tint, metallic, smoothness);
@@ -555,6 +574,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         return mat;
     }
 
+    // Helper method to create urp color mat.
     private static Material CreateUrpColorMat(string path, Color color, float metallic, float smoothness)
     {
         Material mat = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -574,6 +594,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         return mat;
     }
 
+    // Helper method to create emissive mat.
     private static Material CreateEmissiveMat(string path, Color baseColor, Color emission)
     {
         Material mat = CreateUrpColorMat(path, baseColor, 0.1f, 0.85f);
@@ -583,6 +604,7 @@ public static class SurvivalZeroEnvironmentUpgrade
         return mat;
     }
 
+    // Helper method to ensure folder path.
     private static void EnsureFolderPath(string folderPath)
     {
         string[] parts = folderPath.Split('/');

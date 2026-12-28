@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 16).
+// Applies the zombie apocalypse theme and rebakes the NavMesh in Level01.
 using System.IO;
 using Unity.AI.Navigation;
 using UnityEditor;
@@ -13,6 +15,7 @@ public static class SurvivalZeroStep16Builder
     private const string ApocMatFolder = "Assets/Materials/Apocalypse";
     private const string ApocRootName = "ApocalypseDecorations";
 
+    // Runs the 'SurvivalZero/Build Step 16' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 16")]
     public static void BuildStep16()
     {
@@ -70,6 +73,7 @@ public static class SurvivalZeroStep16Builder
         Debug.Log("SurvivalZero Step 16 complete: Zombie apocalypse theme applied and NavMesh rebaked.");
     }
 
+    // Helper method to apply apocalypse lighting and sky.
     private static void ApplyApocalypseLightingAndSky()
     {
         Shader skyShader = Shader.Find("Skybox/Procedural");
@@ -122,6 +126,7 @@ public static class SurvivalZeroStep16Builder
         }
     }
 
+    // Helper method to find directional light.
     private static Light FindDirectionalLight()
     {
         GameObject obj = GameObject.Find("Directional Light");
@@ -140,6 +145,7 @@ public static class SurvivalZeroStep16Builder
         return null;
     }
 
+    // Helper method to apply faded dirty materials.
     private static void ApplyFadedDirtyMaterials()
     {
         SetMaterialColor($"{TownMatFolder}/Mat_Road.mat", new Color(0.13f, 0.13f, 0.14f));
@@ -172,6 +178,7 @@ public static class SurvivalZeroStep16Builder
         SetMaterialColor("Assets/Materials/Mat_Ramp.mat", new Color(0.28f, 0.26f, 0.22f));
     }
 
+    // Helper method to keep standout items bright.
     private static void KeepStandoutItemsBright()
     {
         SetEmissiveMaterial("Assets/Materials/Mat_HeartRed.mat", new Color(0.95f, 0.12f, 0.16f), new Color(0.45f, 0.04f, 0.05f));
@@ -179,6 +186,7 @@ public static class SurvivalZeroStep16Builder
         SetEmissiveMaterial("Assets/Materials/Mat_ExitGate.mat", new Color(0.15f, 0.95f, 0.95f), new Color(0.12f, 0.72f, 0.72f));
     }
 
+    // Helper method to board up windows.
     private static void BoardUpWindows(Transform apocRoot, Material plankMat)
     {
         GameObject town = GameObject.Find("TownDecorations");
@@ -235,6 +243,7 @@ public static class SurvivalZeroStep16Builder
         }
     }
 
+    // Helper method to wreck and tilt cars.
     private static void WreckAndTiltCars()
     {
         SetCarTransform("Car_01", new Vector3(-4.4f, 0.18f, 12f), new Vector3(8f, 14f, -18f));
@@ -242,6 +251,7 @@ public static class SurvivalZeroStep16Builder
         SetCarTransform("Car_03", new Vector3(19f, 0.20f, 4.8f), new Vector3(12f, -72f, -16f));
     }
 
+    // Helper method to set car transform.
     private static void SetCarTransform(string carName, Vector3 pos, Vector3 euler)
     {
         GameObject car = GameObject.Find(carName);
@@ -253,6 +263,7 @@ public static class SurvivalZeroStep16Builder
         }
     }
 
+    // Helper method to convert trees to dead trees.
     private static void ConvertTreesToDeadTrees(Transform apocRoot, Material charredMat)
     {
         GameObject town = GameObject.Find("TownDecorations");
@@ -301,6 +312,7 @@ public static class SurvivalZeroStep16Builder
         }
     }
 
+    // Helper method to break fences.
     private static void BreakFences(Transform apocRoot, Material plankMat)
     {
         TiltFencePiece("Fence_NW", "Post_2", new Vector3(0f, 0f, 24f));
@@ -317,6 +329,7 @@ public static class SurvivalZeroStep16Builder
             new Vector3(1.7f, 0.10f, 0.16f), Quaternion.Euler(0f, -35f, 0f), plankMat, false);
     }
 
+    // Helper method to tilt fence piece.
     private static void TiltFencePiece(string fenceName, string pieceName, Vector3 euler)
     {
         GameObject fence = GameObject.Find(fenceName);
@@ -329,6 +342,7 @@ public static class SurvivalZeroStep16Builder
         }
     }
 
+    // Helper method to build barricades and rubble.
     private static void BuildBarricadesAndRubble(Transform apocRoot, Material plankMat, Material rubbleMat, Material metalMat)
     {
         // Roadside barricades placed off the main path so roads, ramp, pickups, and gate remain reachable
@@ -343,6 +357,7 @@ public static class SurvivalZeroStep16Builder
         CreateRubblePile("Rubble_04", apocRoot, new Vector3(20.5f, 0f, -8.5f), rubbleMat);
     }
 
+    // Helper method to create barricade.
     private static void CreateBarricade(string name, Transform parent, Vector3 pos, float yRot, Material plankMat, Material metalMat)
     {
         GameObject group = new GameObject(name);
@@ -361,6 +376,7 @@ public static class SurvivalZeroStep16Builder
             new Vector3(2.8f, 0.20f, 0.14f), Quaternion.Euler(0f, yRot, -4f), plankMat, false);
     }
 
+    // Helper method to create rubble pile.
     private static void CreateRubblePile(string name, Transform parent, Vector3 pos, Material rubbleMat)
     {
         GameObject pile = new GameObject(name);
@@ -375,6 +391,7 @@ public static class SurvivalZeroStep16Builder
             new Vector3(0.50f, 0.28f, 0.45f), Quaternion.Euler(12f, -25f, 15f), rubbleMat, false);
     }
 
+    // Helper method to build flickering fires.
     private static void BuildFlickeringFires(Transform apocRoot, Material charredMat, Material fireCoreMat)
     {
         Vector3[] firePositions =
@@ -418,6 +435,7 @@ public static class SurvivalZeroStep16Builder
         }
     }
 
+    // Helper method to create static box.
     private static GameObject CreateStaticBox(string name, Transform parent, Vector3 pos, Vector3 scale, Quaternion rot, Material mat, bool withCollider)
     {
         GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -435,6 +453,7 @@ public static class SurvivalZeroStep16Builder
         return obj;
     }
 
+    // Helper method to set material color.
     private static void SetMaterialColor(string assetPath, Color color)
     {
         Material mat = AssetDatabase.LoadAssetAtPath<Material>(assetPath);
@@ -446,6 +465,7 @@ public static class SurvivalZeroStep16Builder
         EditorUtility.SetDirty(mat);
     }
 
+    // Helper method to set emissive material.
     private static void SetEmissiveMaterial(string assetPath, Color baseColor, Color emissionColor)
     {
         Material mat = AssetDatabase.LoadAssetAtPath<Material>(assetPath);
@@ -459,6 +479,7 @@ public static class SurvivalZeroStep16Builder
         EditorUtility.SetDirty(mat);
     }
 
+    // Helper method to create urp mat.
     private static Material CreateUrpMat(string path, Color color, float smoothness)
     {
         Material existing = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -480,6 +501,7 @@ public static class SurvivalZeroStep16Builder
         return mat;
     }
 
+    // Helper method to create emissive urp mat.
     private static Material CreateEmissiveUrpMat(string path, Color baseColor, Color emissionColor)
     {
         Material mat = CreateUrpMat(path, baseColor, 0.2f);
@@ -489,6 +511,7 @@ public static class SurvivalZeroStep16Builder
         return mat;
     }
 
+    // Helper method to ensure folder.
     private static void EnsureFolder(string parent, string folderName)
     {
         string fullPath = $"{parent}/{folderName}";

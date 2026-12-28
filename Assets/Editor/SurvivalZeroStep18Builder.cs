@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 18).
+// Builds the ruined dusk street in MainMenu and destroyed buildings in Level01.
 using System.IO;
 using Unity.AI.Navigation;
 using UnityEditor;
@@ -15,6 +17,7 @@ public static class SurvivalZeroStep18Builder
     private const string ZombiePrefabPath = "Assets/Prefabs/Zombie.prefab";
     private const string MatFolder = "Assets/Materials/Step18";
 
+    // Runs the 'SurvivalZero/Build Step 18' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 18")]
     public static void BuildStep18()
     {
@@ -59,6 +62,7 @@ public static class SurvivalZeroStep18Builder
         EditorSceneManager.SaveScene(scene, MainMenuPath);
     }
 
+    // Helper method to setup dusk atmosphere and camera.
     private static void SetupDuskAtmosphereAndCamera()
     {
         Camera cam = Camera.main;
@@ -139,6 +143,7 @@ public static class SurvivalZeroStep18Builder
         dirLight.shadows = LightShadows.Soft;
     }
 
+    // Helper method to build ruined street diorama.
     private static void BuildRuinedStreetDiorama()
     {
         GameObject root = new GameObject("MainMenuDioramaStep18");
@@ -208,6 +213,7 @@ public static class SurvivalZeroStep18Builder
         SpawnGroundedMenuZombie(root.transform, "DistantZombie", new Vector3(-0.35f, 0.03f, 15.8f), Quaternion.Euler(0f, 180f, 0f), 1.0f);
     }
 
+    // Helper method to build ruined street building.
     private static void BuildRuinedStreetBuilding(
         string name,
         Transform parent,
@@ -295,6 +301,7 @@ public static class SurvivalZeroStep18Builder
             new Vector3(faceX + streetDir.x * 0.9f, 0.10f, groundPos.z), rubbleMat, plankMat, 5);
     }
 
+    // Helper method to build wrecked car.
     private static void BuildWreckedCar(
         string name,
         Transform parent,
@@ -335,6 +342,7 @@ public static class SurvivalZeroStep18Builder
         }
     }
 
+    // Helper method to create rubble cluster.
     private static void CreateRubbleCluster(string name, Transform parent, Vector3 pos, Material rubbleMat, Material plankMat, int count)
     {
         GameObject cluster = new GameObject(name);
@@ -353,6 +361,7 @@ public static class SurvivalZeroStep18Builder
         }
     }
 
+    // Helper method to build menu fire.
     private static void BuildMenuFire(string name, Transform parent, Vector3 pos, Material charredMat, Material fireCoreMat, Color lightColor, float intensity, float range)
     {
         GameObject fire = new GameObject(name);
@@ -366,6 +375,7 @@ public static class SurvivalZeroStep18Builder
         CreatePointLight("FireLight", fire.transform, new Vector3(0f, 0.9f, 0f), lightColor, intensity, range);
     }
 
+    // Helper method to spawn grounded menu zombie.
     private static void SpawnGroundedMenuZombie(Transform parent, string name, Vector3 groundPos, Quaternion rot, float scale)
     {
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(ZombiePrefabPath);
@@ -406,6 +416,7 @@ public static class SurvivalZeroStep18Builder
         zombie.transform.position = new Vector3(groundPos.x, groundPos.y + yOffset, groundPos.z);
     }
 
+    // Helper method to polish main menu ui.
     private static void PolishMainMenuUI()
     {
         GameObject canvasObj = GameObject.Find("MainMenuCanvas");
@@ -541,6 +552,7 @@ public static class SurvivalZeroStep18Builder
         Debug.Log($"Level01 updated: {rebuiltCount} buildings converted to destroyed ruins and NavMesh rebaked.");
     }
 
+    // Helper method to build destroyed level building.
     private static void BuildDestroyedLevelBuilding(
         string name,
         Transform parent,
@@ -691,6 +703,7 @@ public static class SurvivalZeroStep18Builder
         return go;
     }
 
+    // Helper method to create static box.
     private static GameObject CreateStaticBox(string name, Transform parent, Vector3 pos, Quaternion rot, Vector3 scale, Material mat, bool keepCollider)
     {
         GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -708,6 +721,7 @@ public static class SurvivalZeroStep18Builder
         return go;
     }
 
+    // Helper method to create cylinder.
     private static GameObject CreateCylinder(string name, Transform parent, Vector3 pos, Quaternion rot, Vector3 scale, Material mat)
     {
         GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -721,6 +735,7 @@ public static class SurvivalZeroStep18Builder
         return go;
     }
 
+    // Helper method to create point light.
     private static void CreatePointLight(string name, Transform parent, Vector3 localPos, Color color, float intensity, float range)
     {
         GameObject obj = new GameObject(name);
@@ -733,6 +748,7 @@ public static class SurvivalZeroStep18Builder
         light.range = range;
     }
 
+    // Helper method to create urp mat.
     private static Material CreateUrpMat(string path, Color color, float metallic, float smoothness)
     {
         Material mat = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -755,6 +771,7 @@ public static class SurvivalZeroStep18Builder
         return mat;
     }
 
+    // Helper method to create emissive urp mat.
     private static Material CreateEmissiveUrpMat(string path, Color baseColor, Color emissionColor)
     {
         Material mat = CreateUrpMat(path, baseColor, 0f, 0.4f);
@@ -772,6 +789,7 @@ public static class SurvivalZeroStep18Builder
         }
     }
 
+    // Helper method to find deep child.
     private static Transform FindDeepChild(Transform parent, string name)
     {
         if (parent.name == name) return parent;
@@ -783,6 +801,7 @@ public static class SurvivalZeroStep18Builder
         return null;
     }
 
+    // Helper method to destroy if exists.
     private static void DestroyIfExists(string name)
     {
         GameObject obj = GameObject.Find(name);
@@ -792,6 +811,7 @@ public static class SurvivalZeroStep18Builder
         }
     }
 
+    // Helper method to destroy child if exists.
     private static void DestroyChildIfExists(Transform parent, string name)
     {
         Transform child = parent.Find(name);
@@ -801,6 +821,7 @@ public static class SurvivalZeroStep18Builder
         }
     }
 
+    // Helper method to ensure folder.
     private static void EnsureFolder(string parent, string folderName)
     {
         string full = $"{parent}/{folderName}";

@@ -1,3 +1,5 @@
+// Adjusts the axe position and angle smoothly between idle, moving, and attacking.
+// Used on the player's axe object under the character hand bone.
 using UnityEngine;
 
 public class AxeGripAdjuster : MonoBehaviour
@@ -16,11 +18,13 @@ public class AxeGripAdjuster : MonoBehaviour
 
     private Animator animator;
 
+    // Finds the Animator component on the parent player character.
     private void Awake()
     {
         animator = GetComponentInParent<Animator>();
     }
 
+    // Blends the axe grip after animations update each frame.
     private void LateUpdate()
     {
         if (animator == null)

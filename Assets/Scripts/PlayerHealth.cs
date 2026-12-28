@@ -1,3 +1,5 @@
+// Tracks the player's health, healing, hurt SFX, and death event.
+// Used on the Player object in Level01.
 using System;
 using UnityEngine;
 
@@ -12,11 +14,13 @@ public class PlayerHealth : MonoBehaviour
 
     private bool isDead;
 
+    // Sets starting health to maxHealth.
     private void Awake()
     {
         CurrentHealth = maxHealth;
     }
 
+    // Reduces health, plays hurt SFX, and triggers death if health reaches 0.
     public void TakeDamage(int amount)
     {
         if (isDead || amount <= 0)
@@ -38,6 +42,7 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    // Disables player movement/input/attack scripts and plays the death animation.
     private void PlayDeathAnimation()
     {
         PlayerController controller = GetComponent<PlayerController>();
@@ -70,6 +75,7 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    // Restores health up to maxHealth when picking up a medkit heart.
     public void Heal(int amount)
     {
         if (isDead || amount <= 0)

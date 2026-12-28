@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Set Battlefield Camera).
+// Positions the Cinemachine camera for a wider battlefield view in Level01.
 using System.IO;
 using Unity.Cinemachine;
 using UnityEditor;
@@ -9,6 +11,7 @@ public static class SurvivalZeroBattlefieldCamera
 {
     private const string Level01Path = "Assets/Scenes/Level01.unity";
 
+    // Runs the 'SurvivalZero/Set Battlefield Camera' Editor menu action.
     [MenuItem("SurvivalZero/Set Battlefield Camera")]
     public static void ApplyBattlefieldCamera()
     {

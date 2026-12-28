@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 7).
+// Sets up the Zombie prefab with humanoid model, animations, and materials.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -14,6 +16,7 @@ public static class SurvivalZeroStep7Builder
     private const string ControllerPath = "Assets/Animations/ZombieAnimator.controller";
     private const string ZombiePrefabPath = "Assets/Prefabs/Zombie.prefab";
 
+    // Runs the 'SurvivalZero/Build Step 7' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 7")]
     public static void BuildStep7()
     {
@@ -65,6 +68,7 @@ public static class SurvivalZeroStep7Builder
         Debug.Log($"SurvivalZero Step 7 complete using '{characterFbxPath}'.");
     }
 
+    // Helper method to find character fbx path.
     private static string FindCharacterFbxPath()
     {
         string fallback = null;
@@ -96,6 +100,7 @@ public static class SurvivalZeroStep7Builder
         return fallback;
     }
 
+    // Helper method to configure character fbx.
     private static void ConfigureCharacterFbx(string fbxPath)
     {
         ModelImporter importer = AssetImporter.GetAtPath(fbxPath) as ModelImporter;
@@ -109,6 +114,7 @@ public static class SurvivalZeroStep7Builder
         importer.SaveAndReimport();
     }
 
+    // Helper method to extract textures and urp materials.
     private static void ExtractTexturesAndUrpMaterials(string fbxPath)
     {
         ModelImporter importer = AssetImporter.GetAtPath(fbxPath) as ModelImporter;
@@ -183,6 +189,7 @@ public static class SurvivalZeroStep7Builder
         importer.SaveAndReimport();
     }
 
+    // Helper method to mark normal maps.
     private static void MarkNormalMaps(string folder)
     {
         string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { folder });
@@ -202,6 +209,7 @@ public static class SurvivalZeroStep7Builder
         }
     }
 
+    // Helper method to find texture by keywords.
     private static Texture2D FindTextureByKeywords(string folder, params string[] keywords)
     {
         string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { folder });
@@ -220,6 +228,7 @@ public static class SurvivalZeroStep7Builder
         return null;
     }
 
+    // Helper method to configure animation fbx.
     private static void ConfigureAnimationFbx(string fbxPath, Avatar sourceAvatar, bool loop)
     {
         ModelImporter importer = AssetImporter.GetAtPath(fbxPath) as ModelImporter;
@@ -251,6 +260,7 @@ public static class SurvivalZeroStep7Builder
         importer.SaveAndReimport();
     }
 
+    // Helper method to load avatar.
     private static Avatar LoadAvatar(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))
@@ -263,6 +273,7 @@ public static class SurvivalZeroStep7Builder
         return null;
     }
 
+    // Helper method to load first clip.
     private static AnimationClip LoadFirstClip(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))
@@ -275,6 +286,7 @@ public static class SurvivalZeroStep7Builder
         return null;
     }
 
+    // Helper method to create zombie controller.
     private static AnimatorController CreateZombieController(AnimationClip idleClip, AnimationClip runClip, AnimationClip attackClip)
     {
         if (File.Exists(ControllerPath))
@@ -312,6 +324,7 @@ public static class SurvivalZeroStep7Builder
         return controller;
     }
 
+    // Helper method to update zombie prefab.
     private static void UpdateZombiePrefab(string characterFbxPath, Avatar zombieAvatar, AnimatorController zombieController)
     {
         GameObject root = PrefabUtility.LoadPrefabContents(ZombiePrefabPath);
@@ -355,6 +368,7 @@ public static class SurvivalZeroStep7Builder
         PrefabUtility.UnloadPrefabContents(root);
     }
 
+    // Helper method to ensure folder.
     private static void EnsureFolder(string parent, string folderName)
     {
         string fullPath = $"{parent}/{folderName}";

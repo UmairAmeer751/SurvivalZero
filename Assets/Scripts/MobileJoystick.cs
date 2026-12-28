@@ -1,3 +1,5 @@
+// Handles the on-screen left movement joystick for mobile, including sprint at full push.
+// Used on HUDCanvas in Level01 and read by PlayerInput.
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -24,17 +26,20 @@ public class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, 
     public bool IsRunning { get; private set; }
     public bool IsDragging { get; private set; }
 
+    // Shows the joystick only on mobile platforms or when testing in the Editor.
     private void Awake()
     {
         bool shouldEnable = Application.isMobilePlatform || showInEditorForTesting;
         gameObject.SetActive(shouldEnable);
     }
 
+    // Resets the joystick state if disabled mid-drag.
     private void OnDisable()
     {
         ResetJoystick();
     }
 
+    // Locks onto the touching finger and starts updating joystick direction.
     public void OnPointerDown(PointerEventData eventData)
     {
         if (IsDragging && eventData.pointerId != activePointerId)
@@ -47,6 +52,7 @@ public class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, 
         UpdateJoystick(eventData);
     }
 
+    // Updates joystick direction while the locked finger drags.
     public void OnDrag(PointerEventData eventData)
     {
         if (!IsDragging || eventData.pointerId != activePointerId)
@@ -57,6 +63,7 @@ public class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, 
         UpdateJoystick(eventData);
     }
 
+    // Resets the joystick when the locked finger lifts.
     public void OnPointerUp(PointerEventData eventData)
     {
         if (eventData.pointerId != activePointerId)
@@ -67,6 +74,7 @@ public class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, 
         ResetJoystick();
     }
 
+    // Centers the handle and clears direction and sprint flags.
     private void ResetJoystick()
     {
         activePointerId = -1;
@@ -85,6 +93,7 @@ public class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, 
         }
     }
 
+    // Converts touch position into normalized direction and checks the sprint threshold.
     private void UpdateJoystick(PointerEventData eventData)
     {
         if (backgroundRect == null || handleRect == null)

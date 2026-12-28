@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 19).
+// Removes buried MainMenu zombies and adds 5-level theme prop groups in Level01.
 using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
@@ -11,6 +13,7 @@ public static class SurvivalZeroStep19Builder
     private const string Level01Path = "Assets/Scenes/Level01.unity";
     private const string MatFolder = "Assets/Materials/Step19";
 
+    // Runs the 'SurvivalZero/Build Step 19' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 19")]
     public static void BuildStep19()
     {
@@ -160,6 +163,7 @@ public static class SurvivalZeroStep19Builder
         EditorSceneManager.SaveScene(scene, Level01Path);
     }
 
+    // Helper method to build l1 town day props.
     private static GameObject BuildL1TownDayProps(Transform parent)
     {
         GameObject group = new GameObject("ThemeProps_L1_TownDay");
@@ -186,6 +190,7 @@ public static class SurvivalZeroStep19Builder
         return group;
     }
 
+    // Helper method to build l2 sunset suburbs props.
     private static GameObject BuildL2SunsetSuburbsProps(Transform parent)
     {
         GameObject group = new GameObject("ThemeProps_L2_SunsetSuburbs");
@@ -218,6 +223,7 @@ public static class SurvivalZeroStep19Builder
         return group;
     }
 
+    // Helper method to build l3 toxic zone props.
     private static GameObject BuildL3ToxicZoneProps(Transform parent)
     {
         GameObject group = new GameObject("ThemeProps_L3_ToxicZone");
@@ -244,6 +250,7 @@ public static class SurvivalZeroStep19Builder
         return group;
     }
 
+    // Helper method to build l4 snowy ruins props.
     private static GameObject BuildL4SnowyRuinsProps(Transform parent)
     {
         GameObject group = new GameObject("ThemeProps_L4_SnowyRuins");
@@ -267,6 +274,7 @@ public static class SurvivalZeroStep19Builder
         return group;
     }
 
+    // Helper method to build l5 burning city props.
     private static GameObject BuildL5BurningCityProps(Transform parent)
     {
         GameObject group = new GameObject("ThemeProps_L5_BurningCity");
@@ -313,6 +321,7 @@ public static class SurvivalZeroStep19Builder
         return group;
     }
 
+    // Helper method to create edge car.
     private static void CreateEdgeCar(string name, Transform parent, Vector3 pos, Quaternion rot, Material bodyMat, Material tireMat)
     {
         GameObject car = new GameObject(name);
@@ -326,6 +335,7 @@ public static class SurvivalZeroStep19Builder
         CreateNoCol(PrimitiveType.Cylinder, "Wheel_FR", car.transform, new Vector3(0.9f, 0.28f, 1.1f), Quaternion.Euler(0f, 0f, 90f), new Vector3(0.55f, 0.15f, 0.55f), tireMat);
     }
 
+    // Helper method to create no col.
     private static GameObject CreateNoCol(PrimitiveType type, string name, Transform parent, Vector3 localPos, Quaternion localRot, Vector3 scale, Material mat)
     {
         GameObject go = GameObject.CreatePrimitive(type);
@@ -339,6 +349,7 @@ public static class SurvivalZeroStep19Builder
         return go;
     }
 
+    // Helper method to create urp mat.
     private static Material CreateUrpMat(string path, Color color, float metallic, float smoothness)
     {
         Material mat = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -361,6 +372,7 @@ public static class SurvivalZeroStep19Builder
         return mat;
     }
 
+    // Helper method to create emissive urp mat.
     private static Material CreateEmissiveUrpMat(string path, Color baseColor, Color emissionColor)
     {
         Material mat = CreateUrpMat(path, baseColor, 0f, 0.4f);
@@ -370,6 +382,7 @@ public static class SurvivalZeroStep19Builder
         return mat;
     }
 
+    // Helper method to destroy if exists.
     private static void DestroyIfExists(string name)
     {
         GameObject obj = GameObject.Find(name);
@@ -379,6 +392,7 @@ public static class SurvivalZeroStep19Builder
         }
     }
 
+    // Helper method to ensure folder.
     private static void EnsureFolder(string parent, string folderName)
     {
         string full = $"{parent}/{folderName}";

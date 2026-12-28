@@ -1,3 +1,5 @@
+// Editor tool (SurvivalZero > Build Step 11).
+// Wires PlayerAttack and ZombieHealth components in Level01 and Zombie prefab.
 using System.IO;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -17,6 +19,7 @@ public static class SurvivalZeroStep11Builder
     private const string ZombieControllerPath = "Assets/Animations/ZombieAnimator.controller";
     private const string ZombiePrefabPath = "Assets/Prefabs/Zombie.prefab";
 
+    // Runs the 'SurvivalZero/Build Step 11' Editor menu action.
     [MenuItem("SurvivalZero/Build Step 11")]
     public static void BuildStep11()
     {
@@ -31,6 +34,7 @@ public static class SurvivalZeroStep11Builder
         Debug.Log("SurvivalZero Step 11 complete: Player attack and Zombie death/health configured.");
     }
 
+    // Helper method to setup player attack animation.
     private static void SetupPlayerAttackAnimation()
     {
         if (!File.Exists(PlayerCharacterPath) || !File.Exists(PlayerAttackFbxPath))
@@ -79,6 +83,7 @@ public static class SurvivalZeroStep11Builder
         EditorUtility.SetDirty(controller);
     }
 
+    // Helper method to setup zombie death animation.
     private static void SetupZombieDeathAnimation()
     {
         if (!File.Exists(ZombieDyingFbxPath))
@@ -119,6 +124,7 @@ public static class SurvivalZeroStep11Builder
         EditorUtility.SetDirty(controller);
     }
 
+    // Helper method to setup player in scene.
     private static void SetupPlayerInScene()
     {
         if (!File.Exists(Level01Path))
@@ -141,6 +147,7 @@ public static class SurvivalZeroStep11Builder
         EditorSceneManager.SaveScene(scene, Level01Path);
     }
 
+    // Helper method to setup zombie prefab.
     private static void SetupZombiePrefab()
     {
         if (!File.Exists(ZombiePrefabPath))
@@ -157,6 +164,7 @@ public static class SurvivalZeroStep11Builder
         PrefabUtility.UnloadPrefabContents(root);
     }
 
+    // Helper method to find zombie character fbx.
     private static string FindZombieCharacterFbx()
     {
         string[] guids = AssetDatabase.FindAssets("t:Model", new[] { ZombieFolder });
@@ -183,6 +191,7 @@ public static class SurvivalZeroStep11Builder
         return fallback;
     }
 
+    // Helper method to configure clip fbx.
     private static void ConfigureClipFbx(string fbxPath, Avatar sourceAvatar, bool loop)
     {
         ModelImporter importer = AssetImporter.GetAtPath(fbxPath) as ModelImporter;
@@ -214,6 +223,7 @@ public static class SurvivalZeroStep11Builder
         importer.SaveAndReimport();
     }
 
+    // Helper method to load avatar.
     private static Avatar LoadAvatar(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))
@@ -226,6 +236,7 @@ public static class SurvivalZeroStep11Builder
         return null;
     }
 
+    // Helper method to load first clip.
     private static AnimationClip LoadFirstClip(string fbxPath)
     {
         foreach (Object obj in AssetDatabase.LoadAllAssetsAtPath(fbxPath))
@@ -238,6 +249,7 @@ public static class SurvivalZeroStep11Builder
         return null;
     }
 
+    // Helper method to ensure trigger parameter.
     private static void EnsureTriggerParameter(AnimatorController controller, string paramName)
     {
         foreach (AnimatorControllerParameter p in controller.parameters)
@@ -250,6 +262,7 @@ public static class SurvivalZeroStep11Builder
         controller.AddParameter(paramName, AnimatorControllerParameterType.Trigger);
     }
 
+    // Helper method to find state.
     private static AnimatorState FindState(AnimatorStateMachine sm, string stateName)
     {
         foreach (ChildAnimatorState child in sm.states)

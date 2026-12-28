@@ -1,3 +1,5 @@
+// Applies the visual theme (sky, sun, fog, tints, props, area banner) for each level.
+// Used in Level01 based on LevelData.CurrentLevel.
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -125,6 +127,7 @@ public class LevelTheme : MonoBehaviour
         }
     };
 
+    // Picks the current level's theme, applies lighting and props, and shows the area banner.
     private void Start()
     {
         int levelIndex = Mathf.Clamp(LevelData.CurrentLevel, 1, Themes.Length) - 1;
@@ -136,6 +139,7 @@ public class LevelTheme : MonoBehaviour
         StartCoroutine(ShowAreaNameRoutine(theme.areaName));
     }
 
+    // Updates the skybox, directional sun light, ambient light, and fog settings.
     private void ApplySkyAndAtmosphere(ThemeDefinition theme)
     {
         Shader skyShader = Shader.Find("Skybox/Procedural");
@@ -181,6 +185,7 @@ public class LevelTheme : MonoBehaviour
         RenderSettings.fogDensity = theme.fogDensity;
     }
 
+    // Tints ground and building materials to match the level's atmosphere.
     private void ApplyGroundAndBuildingColors(ThemeDefinition theme)
     {
         List<Renderer> groundRenderers = new List<Renderer>();
@@ -252,6 +257,7 @@ public class LevelTheme : MonoBehaviour
         TintRenderers(buildingRenderers, theme.buildingTint);
     }
 
+    // Applies a color tint to the _BaseColor or _Color property of each renderer.
     private static void TintRenderers(List<Renderer> renderers, Color tint)
     {
         foreach (Renderer r in renderers)
@@ -263,6 +269,7 @@ public class LevelTheme : MonoBehaviour
         }
     }
 
+    // Enables only the edge prop group belonging to the active level.
     private void ActivatePropGroup(int activeIndex)
     {
         if (levelPropGroups == null) return;
@@ -276,6 +283,7 @@ public class LevelTheme : MonoBehaviour
         }
     }
 
+    // Shows the area name banner at the top of the screen for 3 seconds, then fades it out.
     private IEnumerator ShowAreaNameRoutine(string areaName)
     {
         GameObject canvasObj = new GameObject("AreaBannerCanvas");
